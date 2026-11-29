@@ -13,10 +13,10 @@ const money=(n:number)=>"৳"+Number(n||0).toLocaleString("en-BD");
 
 function MenuProductCard({product,onAdd,onBuyNow}:{product:Product;onAdd:(id:string,delta:number)=>void;onBuyNow:(id:string)=>void}){
 
- const chilled=/dessert/i.test(product.category?.name||"");
+ const productLabel=/tiramisu/i.test(product.name)?"CHILLED DESSERT · 120ML":"CHILLED BOTTLE · 200ML";
  return <article className="cm-card mcc-product-card" key={product.id}>
-  <div className="cm-food-photo"><img src={product.image_url?.replace(/\\.webp$/,"-2x.jpg")||"/images/placeholder.svg"} alt={product.name} loading="lazy"/><small>{chilled?"CHILLED · READY TO ENJOY":"DESSERT · SMALL BATCH"}</small></div>
-  <div className="cm-card-body"><h3>{product.name}</h3><p>{product.description||"A little cup of joy from Miss Can Cake."}</p><div className="cm-card-foot"><b>{product.price>0?money(product.price):"Price being updated"}</b><span>Handcrafted · small batch</span></div><small className="cm-stock-note">{product.stock_quantity>0?"Available now":"First batch coming soon"}</small><div className="cm-card-actions"><button className="cm-add-button" disabled={product.price<=0||product.stock_quantity<=0} onClick={()=>onAdd(product.id,1)}>Add to Bag <Plus size={14}/></button><button className="cm-buy-button" disabled={product.price<=0||product.stock_quantity<=0} onClick={()=>onBuyNow(product.id)}>Order Now <ArrowRight size={14}/></button></div></div>
+  <div className="cm-food-photo"><img src={product.image_url?.replace(/\\.webp$/,"-2x.jpg")||"/images/placeholder.svg"} alt={product.name} loading="lazy"/><small>{productLabel}</small></div>
+  <div className="cm-card-body"><h3>{product.name}</h3><p>{product.description||"A little cup of joy from Miss Can Cake."}</p><div className="cm-card-foot"><b>{product.price>0?money(product.price):"Price being updated"}</b><span>Handcrafted · small batch</span></div><small className="cm-stock-note">{product.stock_quantity>0?"Available now":"First batch coming soon · launch price suggestion"}</small><div className="cm-card-actions"><button className="cm-add-button" disabled={product.price<=0||product.stock_quantity<=0} onClick={()=>onAdd(product.id,1)}>Add to Bag <Plus size={14}/></button><button className="cm-buy-button" disabled={product.price<=0||product.stock_quantity<=0} onClick={()=>onBuyNow(product.id)}>Order Now <ArrowRight size={14}/></button></div></div>
  </article>;
 }
 
