@@ -13,10 +13,10 @@ const money=(n:number)=>"৳"+Number(n||0).toLocaleString("en-BD");
 
 function MenuProductCard({product,onAdd,onBuyNow}:{product:Product;onAdd:(id:string,delta:number)=>void;onBuyNow:(id:string)=>void}){
 
- const productLabel=/tiramisu/i.test(product.name)?"CHILLED DESSERT · 120ML":"CHILLED BOTTLE · 200ML";
+ const productLabel=/tiramisu/i.test(product.name)?"SIGNATURE DESSERT":"BOTTLED DRINK";
  return <article className="cm-card mcc-product-card" key={product.id}>
   <div className="cm-food-photo"><img src={product.image_url?.replace(/\\.webp$/,"-2x.jpg")||"/images/placeholder.svg"} alt={product.name} loading="lazy"/><small>{productLabel}</small></div>
-  <div className="cm-card-body"><h3>{product.name}</h3><p>{product.description||"A little cup of joy from Miss Can Cake."}</p><div className="cm-card-foot"><b>{product.price>0?money(product.price):"Price being updated"}</b><span>Handcrafted · small batch</span></div><small className="cm-stock-note">{product.stock_quantity>0?"Available now":"First batch coming soon · launch price suggestion"}</small><div className="cm-card-actions"><button className="cm-add-button" disabled={product.price<=0||product.stock_quantity<=0} onClick={()=>onAdd(product.id,1)}>Add to Bag <Plus size={14}/></button><button className="cm-buy-button" disabled={product.price<=0||product.stock_quantity<=0} onClick={()=>onBuyNow(product.id)}>Order Now <ArrowRight size={14}/></button></div></div>
+  <div className="cm-card-body"><h3>{product.name}</h3><p>{product.description||"A little cup of joy from Miss Can Cake."}</p><div className="cm-card-foot"><b>{product.price>0?money(product.price):"Price being updated"}</b><span>Handcrafted · small batch</span></div><small className="cm-stock-note">{product.price<=0?"Price being confirmed":product.stock_quantity>0?"Available now":"Currently unavailable"}</small><div className="cm-card-actions"><button className="cm-add-button" disabled={product.price<=0||product.stock_quantity<=0} onClick={()=>onAdd(product.id,1)}>Add to Bag <Plus size={14}/></button><button className="cm-buy-button" disabled={product.price<=0||product.stock_quantity<=0} onClick={()=>onBuyNow(product.id)}>Order Now <ArrowRight size={14}/></button></div></div>
  </article>;
 }
 
@@ -55,14 +55,8 @@ export default function Home(){
     if(cancelled)return;
     if(p.error)setError("Menu details are taking a little longer to load. Please refresh once or try again.");
     const loadedProducts=((p.data||[]) as any[]).map((x:any)=>({...x,category:Array.isArray(x.categories)?x.categories[0]:x.categories}));
-    const tiramisu=loadedProducts.find((x:Product)=>/tiramisu/i.test(x.name))||{id:"ac8ed79c-6893-43c1-9b7e-fda0ad826187",category_id:"6c9b8a57-8001-428b-ab1c-9b82c0302d62"};
-    const coffeeCategoryId=loadedProducts.find((x:Product)=>/coffee/i.test(x.category?.name||""))?.category_id||"";
-    const catalog:Product[]=[
-     {...tiramisu,name:"Miss Tiramisu",slug:"miss-tiramisu",description:"Four soft dry-cake pieces layered with coffee cream and a delicate cocoa finish. Chilled 120ml dessert cup.",price:189,image_url:"/images/miss-tiramisu-placeholder.svg",stock_quantity:0,category:{name:"Desserts"}},
-     {id:"b1111111-1111-4111-8111-111111111111",name:"Black Coffee Bottle",slug:"black-coffee-bottle",description:"Bold, smooth black coffee, chilled and bottled fresh. 200ml.",price:139,image_url:"https://images.unsplash.com/photo-1517701604599-bb29b565090c?auto=format&fit=crop&w=900&q=85",stock_quantity:0,category_id:coffeeCategoryId,category:{name:"Coffee & Beverages"}},
-     {id:"b2222222-2222-4222-8222-222222222222",name:"Cappuccino Bottle",slug:"cappuccino-bottle",description:"Espresso balanced with milk and a soft, creamy finish. 200ml.",price:179,image_url:"https://images.unsplash.com/photo-1570968915860-54d5c301fa9f?auto=format&fit=crop&w=900&q=85",stock_quantity:0,category_id:coffeeCategoryId,category:{name:"Coffee & Beverages"}},
-     {id:"b3333333-3333-4333-8333-333333333333",name:"Matcha Latte Bottle",slug:"matcha-latte-bottle",description:"A mellow green tea latte blended with milk and lightly sweetened. 200ml.",price:229,image_url:"https://images.unsplash.com/photo-1515823064-d6e0c04616a7?auto=format&fit=crop&w=900&q=85",stock_quantity:0,category_id:coffeeCategoryId,category:{name:"Bottled Matcha"}}
-    ];
+    const allowedNames = new Set(["Black Coffee Bottle","Cappuccino Bottle","Matcha Latte Bottle","Miss Tiramisu"]);
+    const catalog:Product[] = loadedProducts.filter((product:Product)=>allowedNames.has(product.name));
     setProducts(catalog);
     setAreas(a.data||[]);
     const params=new URLSearchParams(window.location.search);
@@ -149,11 +143,11 @@ export default function Home(){
   window.location.assign(waUrl);
  };
  return <main className="cm">
-  <div className="cm-top" aria-label="200ml bottled coffee and matcha, Tiramisu dessert, Sylhet delivery"><span className="cm-top-label">SMALL BATCH · HANDCRAFTED WITH CARE · SYLHET DELIVERY</span></div>
+  <div className="cm-top" aria-label="Bottled coffee, matcha latte, Tiramisu dessert, Sylhet delivery"><span className="cm-top-label">SMALL BATCH · HANDCRAFTED WITH CARE · SYLHET DELIVERY</span></div>
   <header className="cm-header"><a className="cm-logo" href="#"><span>MISS</span><b>CAN CAKE</b></a><nav><a href="#home">Home</a><a href="#cakes">Cakes</a><a href="#coffee">Bottled Coffee</a><a href="#matcha">Matcha</a><a href="#about">About</a><a href="#offers">Offers</a><a href="#faq">FAQ</a></nav><button className="cm-icon" onClick={()=>setCartOpen(true)} aria-label="Open order"><DessertCupIcon size={23}/> <i>{count}</i></button></header>
   <section className="cm-hero mcc-hero" id="home"><div className="cm-hero-copy"><span className="cm-kicker">A LITTLE COFFEE, LOT OF COMFORT</span><h1>Little rituals.<br/><em>Big comfort.</em></h1><p>Slow mornings, soft cake layers, chilled coffee and matcha made to brighten your everyday.</p><div className="cm-hero-actions"><a className="cm-btn" href="#collections">Discover the menu <ArrowRight size={17}/></a><a className="cm-hero-secondary" href="#about">Our story</a></div><small className="mcc-note">Thoughtfully made. Ready to enjoy.</small></div><div className="cm-hero-art mcc-hero-image"><img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=1200&q=85" alt="Chocolate cake in a warm boutique café setting" fetchPriority="high"/></div></section>
   
-  <section className="cm-trust-strip" aria-label="Shopping highlights"><div><span>☕</span><b>Fresh coffee</b><small>200ml bottles</small></div><div><span>🥛</span><b>Made to sip</b><small>chilled & bottled</small></div><div><span>🍵</span><b>Matcha moment</b><small>200ml bottle</small></div><div><span>🍰</span><b>Miss Tiramisu</b><small>small-batch dessert</small></div></section>
+  <section className="cm-trust-strip" aria-label="Shopping highlights"><div><span>☕</span><b>Fresh coffee</b><small>bottled fresh</small></div><div><span>🥛</span><b>Made to sip</b><small>made with care</small></div><div><span>🍵</span><b>Matcha moment</b><small>bottled fresh</small></div><div><span>🍰</span><b>Miss Tiramisu</b><small>small-batch dessert</small></div></section>
   <section className="cm-menu mcc-menu" id="collections">
    <div className="cm-section-title"><span>FIND YOUR FAVOURITE</span><h2>Made for your <em>little moments.</em></h2><p>From a sweet slice to a bottle of your new favourite sip.</p></div>
    <div className="mcc-collection-grid">
