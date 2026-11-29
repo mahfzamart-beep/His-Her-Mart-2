@@ -317,3 +317,6 @@ body{background:var(--mc-cream);color:var(--mc-ink)}
  .mcc-menu-search>span{font-size:8px;padding-left:8px}
 }
 @media(hover:none){.cm-card:hover{transform:none}.cm-card:hover .cm-food-photo img{transform:none}}
+
+.mcc-store-alert{display:flex;align-items:center;justify-content:center;gap:14px;padding:12px 18px;background:#fff0ed;color:#8c3934;font-size:11px;line-height:1.5}
+.mcc-store-alert button{flex:0 0 auto;padding:8px 13px;border:1px solid #e8b9b2;border-radius:999px;background:#fffaf7;color:#78352f;font-size:10px;font-weight:900}
