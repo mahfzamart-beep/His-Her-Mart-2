@@ -7,7 +7,7 @@ import { supabase } from "../../lib/supabase";
 import { ArrowLeft, Boxes, CheckCircle2, ClipboardList, LogOut, PackageCheck, RefreshCw, Search, ShieldAlert, Trash2, Truck } from "lucide-react";
 import AdminProductImport from "../../components/AdminProductImport";
 import AdminControlCenter from "../../components/AdminControlCenter";
-import CloudMomosAdmin from "../../components/CloudMomosAdmin";
+import MissCanCakeAdmin from "../../components/CloudMomosAdmin";
 
 type OrderItem = { id: string; product_id: string | null; product_name: string; product_sku: string | null; unit_price: number; quantity: number; line_total: number; fulfillment_source: string; supplier_product_code: string | null; supplier_product_url: string | null };
 type Order = {
@@ -411,7 +411,7 @@ export default function AdminPage() {
           </nav>
     <div className="admin-content">
       <AdminControlCenter actorId={session.user.id} />
-      <CloudMomosAdmin />
+      <MissCanCakeAdmin />
       <div className="admin-heading"><div><p className="eyebrow">MISS CAN CAKE · OWNER STUDIO</p><h1>Your dessert business, in control.</h1><p>Manage orders, menu, stock, Sylhet delivery and customer care from one place.</p></div><button className="admin-refresh" onClick={refresh}><RefreshCw size={15}/> Refresh</button></div>
       {error && <div className="admin-alert"><ShieldAlert size={17}/>{error}</div>}
       <section className="admin-stats">
@@ -429,7 +429,7 @@ export default function AdminPage() {
           </tbody></table></div>}
       </section>
       <section className="admin-orders-card admin-products-card" id="products">
-        <div className="admin-orders-toolbar"><div><h2>Dessert menu management</h2><p>Add dessert menu items, update cup prices and kitchen stock, or hide items without deleting order history.</p></div><button className="admin-product-add" onClick={openNewProduct}>+ Add menu item</button></div>
+        <div className="admin-orders-toolbar"><div><h2>Dessert menu management</h2><p>Add dessert menu items, update cup prices and dessert cup stock, or hide items without deleting order history.</p></div><button className="admin-product-add" onClick={openNewProduct}>+ Add menu item</button></div>
         {productNotice && <p className="admin-product-success" role="status">{productNotice}</p>}
         <div className="admin-product-list">{products.map(product => <article key={product.id} className="admin-product-row"><div className="admin-product-row-copy"><b>{product.name}</b><small>{product.category?.[0]?.name || "Uncategorised"} · SKU: {product.sku || "—"} · Cups in stock: {product.stock_quantity} · {money(Number(product.price))}</small><span className={product.is_active ? "admin-product-live" : "admin-product-inactive"}>{product.is_active ? "Published" : "Hidden"}{product.is_featured ? " · Featured" : ""}</span></div><div className="admin-product-row-actions"><button className="admin-product-edit" disabled={!!productBusy} onClick={()=>openEditProduct(product)}>Edit</button><button className="admin-product-delete" disabled={!!productBusy} onClick={()=>void deleteProduct(product)} title={`Delete ${product.name}`}><Trash2 size={13}/>{productBusy === product.id ? "Deleting…" : "Delete"}</button></div></article>)}</div>
         <AdminProductImport categories={categories} onImported={refresh} />
@@ -445,7 +445,7 @@ export default function AdminPage() {
       <div className="admin-product-form-grid">
         <label>Price (BDT)<input required type="number" min="0" step="0.01" value={productForm.price} onChange={e=>setProductForm(current=>({...current,price:e.target.value}))}/></label>
         <label>Compare-at price (BDT)<input type="number" min="0" step="0.01" value={productForm.compare_at_price} onChange={e=>setProductForm(current=>({...current,compare_at_price:e.target.value}))}/></label>
-        <label>Kitchen stock (cups)<input required type="number" min="0" step="1" value={productForm.stock_quantity} onChange={e=>setProductForm(current=>({...current,stock_quantity:e.target.value}))}/></label>
+        <label>Dessert cup stock<input required type="number" min="0" step="1" value={productForm.stock_quantity} onChange={e=>setProductForm(current=>({...current,stock_quantity:e.target.value}))}/></label>
         <label>SKU (optional)<input maxLength={80} value={productForm.sku} onChange={e=>setProductForm(current=>({...current,sku:e.target.value}))} placeholder="Product code"/></label>
       </div>
       <label>Primary product image URL<input type="url" value={productForm.image_url} onChange={e=>setProductForm(current=>({...current,image_url:e.target.value}))} placeholder="https://…"/></label>
