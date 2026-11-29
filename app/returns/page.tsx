@@ -30,7 +30,7 @@ export default function ReturnsPage() {
         <section className="policy-section">
           <h2>Need assistance?</h2>
           <p>Share your order number, explain the issue and include clear photos where helpful. Our team will review your report and guide you through the next step.</p>
-          <a className="policy-link" href="https://wa.me/8801969419302" target="_blank" rel="noreferrer">Contact Miss Can Cake on WhatsApp <ArrowRight size={15}/></a>
+          <a className="policy-link" href="https://wa.me/8801410025287" target="_blank" rel="noreferrer">Contact Miss Can Cake on WhatsApp <ArrowRight size={15}/></a>
         </section>
         <p className="policy-updated">Food-order concerns are reviewed individually. This page does not promise an unconditional return or refund and does not affect rights under applicable consumer-protection law.</p>
         <Link href="/faq" className="policy-secondary">Read customer FAQs</Link>

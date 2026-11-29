@@ -286,3 +286,32 @@ body{background:var(--mc-cream);color:var(--mc-ink)}
 .mc-hero-price strong{font-family:'Playfair Display',serif;font-size:30px;color:#2c1c19}
 .mc-hero-price span{font-size:9px;font-weight:800;letter-spacing:1.6px;color:#76513d}
 @media(max-width:680px){.cm-hero{background:linear-gradient(160deg,#f8f2e9,#fffaf4)}.cm-hero h1{font-size:clamp(44px,11vw,66px);letter-spacing:-1.8px}.cm-hero-art{border-radius:28px}.mc-hero-price{margin:14px 0}}
+
+/* Customer experience upgrade */
+.mcc-search-wrap{display:flex;align-items:center;justify-content:center;flex-direction:column;gap:9px;padding:24px 18px 8px;background:#fffaf5}
+.mcc-search{width:min(560px,100%);min-height:52px;display:flex;align-items:center;gap:12px;padding:0 17px;border:1px solid #eadbd3;border-radius:999px;background:#fff;box-shadow:0 8px 24px rgba(83,47,39,.05);color:#8b6f66}
+.mcc-search input{width:100%;min-width:0;border:0;outline:0;background:transparent;color:#33231f;font:500 13px 'DM Sans',sans-serif}
+.mcc-search input::placeholder{color:#a18f88}
+.mcc-search button{display:grid;place-items:center;width:30px;height:30px;border:0;border-radius:50%;background:#f8e5e1;color:#6b4941}
+.mcc-search-wrap>span{color:#947e75;font-size:10px;font-weight:700}
+.cm-product-details-link{display:inline-flex;align-items:center;gap:6px;margin-top:12px;color:#a74e55;font-size:10px;font-weight:900;text-decoration:none}
+.cm-product-details-link:hover{text-decoration:underline}
+.mcc-footer-links{display:flex;justify-content:center;flex-wrap:wrap;gap:18px;margin:12px 0 18px}
+.mcc-footer-links a{color:#f8e8df;font-size:10px;font-weight:800;text-decoration:none}
+.mcc-footer-links a:hover{color:#f6c3ba}
+@media(max-width:680px){.mcc-search-wrap{padding:18px 16px 5px}.mcc-search{min-height:48px}.mcc-footer-links{gap:14px}}
+
+/* Miss Can Cake brand alignment for product detail pages */
+:root{--cm-page-forest:#4a2e29;--cm-page-forest-deep:#2c1c19;--cm-page-orange:#d96f70;--cm-page-cream:#fffaf5;--cm-page-paper:#fffefd;--cm-page-ink:#33231f;--cm-page-muted:#806d65;--cm-page-line:#efdfd8}
+.detail-shell{color:var(--cm-page-ink);background:var(--cm-page-cream)}
+.detail-back,.detail-top-actions,.detail-quantity{color:var(--cm-page-forest)}
+.detail-image{border-color:var(--cm-page-line);background:radial-gradient(circle at 50% 48%,#fff 0,#f8e5e1 58%,#efcfca 100%)}
+.detail-price{color:var(--cm-page-orange)}
+.detail-stock{color:#5d8061}
+.detail-assurance>div{background:#fffaf5;border-color:var(--cm-page-line)}
+.detail-delivery-card{background:linear-gradient(135deg,#fff0ed,#fffaf5);border-color:#efdfd8}
+.mcc-no-results{margin:4px auto 12px;color:#8d6961;font-size:12px;text-align:center}
+
+.mcc-whatsapp-float{position:fixed;right:22px;bottom:96px;z-index:35;display:inline-flex;align-items:center;gap:9px;min-height:46px;padding:0 17px;border:1px solid rgba(255,255,255,.4);border-radius:999px;background:#2e7d54;color:#fff;text-decoration:none;font-size:11px;font-weight:900;box-shadow:0 12px 28px rgba(31,91,60,.24);transition:transform .2s,box-shadow .2s}
+.mcc-whatsapp-float:hover{transform:translateY(-3px);box-shadow:0 16px 34px rgba(31,91,60,.3)}
+@media(max-width:680px){.mcc-whatsapp-float{right:13px;bottom:88px;min-height:42px;padding:0 13px}.mcc-whatsapp-float span{font-size:10px}}
