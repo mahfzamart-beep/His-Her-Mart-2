@@ -300,3 +300,14 @@ body{background:var(--mc-cream);color:var(--mc-ink)}
 .mcc-footer-links a{color:#f8e8df;font-size:10px;font-weight:800;text-decoration:none}
 .mcc-footer-links a:hover{color:#f6c3ba}
 @media(max-width:680px){.mcc-search-wrap{padding:18px 16px 5px}.mcc-search{min-height:48px}.mcc-footer-links{gap:14px}}
+
+/* Miss Can Cake brand alignment for product detail pages */
+:root{--cm-page-forest:#4a2e29;--cm-page-forest-deep:#2c1c19;--cm-page-orange:#d96f70;--cm-page-cream:#fffaf5;--cm-page-paper:#fffefd;--cm-page-ink:#33231f;--cm-page-muted:#806d65;--cm-page-line:#efdfd8}
+.detail-shell{color:var(--cm-page-ink);background:var(--cm-page-cream)}
+.detail-back,.detail-top-actions,.detail-quantity{color:var(--cm-page-forest)}
+.detail-image{border-color:var(--cm-page-line);background:radial-gradient(circle at 50% 48%,#fff 0,#f8e5e1 58%,#efcfca 100%)}
+.detail-price{color:var(--cm-page-orange)}
+.detail-stock{color:#5d8061}
+.detail-assurance>div{background:#fffaf5;border-color:var(--cm-page-line)}
+.detail-delivery-card{background:linear-gradient(135deg,#fff0ed,#fffaf5);border-color:#efdfd8}
+.mcc-no-results{margin:4px auto 12px;color:#8d6961;font-size:12px;text-align:center}
