@@ -1,5 +1,5 @@
 import { createClient } from "npm:@supabase/supabase-js@2";
-function allowedOrigin(origin:string|null){if(!origin)return false;try{const u=new URL(origin);return u.protocol==="https:"&&/^(?:cloudmomos|his-and-her-mart)(?:-[a-z0-9-]+)?\.vercel\.app$/.test(u.hostname)}catch{return false}}
+function allowedOrigin(origin:string|null){if(!origin)return false;try{const u=new URL(origin);return u.protocol==="https:"&&(u.hostname==="misscancake.vercel.app"||/^(?:cloudmomos|his-and-her-mart)(?:-[a-z0-9-]+)?\.vercel\.app$/.test(u.hostname))}catch{return false}}
 function cors(origin:string|null){return {"Access-Control-Allow-Origin":allowedOrigin(origin)?origin:"null","Access-Control-Allow-Headers":"authorization, x-client-info, apikey, content-type","Access-Control-Allow-Methods":"POST, OPTIONS","Vary":"Origin"}}
 function json(data:unknown,status:number,origin:string|null){return new Response(JSON.stringify(data),{status,headers:{...cors(origin),"Content-Type":"application/json"}})}
 Deno.serve(async(req:Request)=>{
@@ -28,6 +28,6 @@ Deno.serve(async(req:Request)=>{
  const {data,error}=await admin.rpc("create_guest_order",{p_customer_name:name,p_customer_phone:normalizedPhone,p_customer_email:email||null,p_shipping_address:{delivery_area_id:a.delivery_area_id,address_line:a.address_line.trim(),city:"Sylhet"},p_items:items,p_accept_unboxing_policy:false});
  if(error)return json({error:error.message},error.message.toLowerCase().includes("too many orders")?429:400,origin);
  const order=data as Record<string,unknown>;
- if(typeof order.order_number!=="string"||!Number.isFinite(Number(order.total)))return json({error:"The order confirmation could not be verified. Please contact Cloud Momos before trying again."},500,origin);
+ if(typeof order.order_number!=="string"||!Number.isFinite(Number(order.total)))return json({error:"The order confirmation could not be verified. Please contact Miss Can Cake before trying again."},500,origin);
  return json({order},200,origin);
 });
