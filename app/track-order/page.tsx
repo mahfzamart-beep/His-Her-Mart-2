@@ -36,11 +36,11 @@ export default function TrackOrderPage() {
   return <main className="tracking-shell">
     <header className="tracking-top">
       <Link href="/" className="tracking-back"><ArrowLeft size={16} /> Back to menu</Link>
-      <Link href="/" className="tracking-brand">Miss<span>Can Cake</span><small>MADE WITH LOVE IN SYLHET</small></Link>
+      <Link href="/" className="tracking-brand">Mellow<span>& Co.</span><small>COFFEE · MATCHA · DESSERTS</small></Link>
     </header>
     <section className="tracking-card">
       <div className="tracking-icon"><PackageSearch size={25} /></div>
-      <p className="eyebrow">MISS CAN CAKE · ORDER SUPPORT</p>
+      <p className="eyebrow">MELLOW & CO. · ORDER SUPPORT</p>
       <h1>Track your <em>order.</em></h1>
       <p className="tracking-intro">Enter the order number from your confirmation and the mobile number used at checkout.</p>
       <form onSubmit={submit} className="tracking-form">
