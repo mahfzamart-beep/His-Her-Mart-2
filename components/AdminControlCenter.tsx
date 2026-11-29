@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useMemo, useState, type FormEvent } from "react";
 import {
   Activity, AlertTriangle, ArrowDownToLine, BarChart3, Bike, Boxes, Check,
-  CheckCircle2, ChevronDown, ClipboardList, Download, FileText, IndianRupee,
+  CheckCircle2, ChevronDown, ClipboardList, Download, FileText, Banknote,
   Package, PackageCheck, Plus, RefreshCw, Search, ShieldCheck, ShoppingBag,
   Truck, Users, Wallet, Warehouse
 } from "lucide-react";
@@ -274,7 +274,7 @@ export default function AdminControlCenter({ actorId }: { actorId: string }) {
     else {
       setInventoryDrafts(current => ({ ...current, [product.id]: { stock: String(stock), cost: cost == null ? "" : String(cost), supplier: draft.supplier || "" } }));
       await log("inventory_updated", "product", product.id, "Updated inventory and unit cost for " + product.name, { stock_quantity: stock, supplier_cost_price: cost });
-      setNotice("Kitchen stock saved for " + product.name + ".");
+      setNotice("Dessert stock saved for " + product.name + ".");
       await refresh();
     }
     setSaving(false);
@@ -510,7 +510,7 @@ export default function AdminControlCenter({ actorId }: { actorId: string }) {
             {topProducts.length === 0 ? <p className="admin-control-empty-line">No delivered product sales in this period yet.</p> : <div className="admin-control-compact-list">{topProducts.map((product, index) => <div key={product.name}><span><i>{index + 1}</i>{product.name}</span><b>{product.quantity} units · {money(product.sales)}</b></div>)}</div>}
           </section>
           <section className="admin-control-card">
-            <div className="admin-control-card-head"><div><b>Food-cost confidence</b><small>Based on cost records for delivered items</small></div><IndianRupee size={18}/></div>
+            <div className="admin-control-card-head"><div><b>Food-cost confidence</b><small>Based on cost records for delivered items</small></div><Banknote size={18}/></div>
             {profitData.missingLines === 0 ? <><strong className="admin-control-finance-value">{money(profitData.netEstimate || 0)}</strong><p className="admin-control-muted">Estimated result after recorded expenses. Product costs use order snapshots or current supplier cost.</p></> :
               <><strong className="admin-control-finance-value">Incomplete</strong><p className="admin-control-muted">{profitData.missingLines} delivered order item line(s) have no recorded cost. Add missing ingredient costs before using profit figures.</p></>}
             <button type="button" className="admin-control-text-btn" onClick={() => setTab("finance")}>Review costs <ChevronDown size={14}/></button>
@@ -588,7 +588,7 @@ export default function AdminControlCenter({ actorId }: { actorId: string }) {
           </article>)}
         </div>
         <section className="admin-control-card">
-          <div className="admin-control-card-head"><div><b>Add an supplier</b><small>Save a wholesaler or local food-supply contact for kitchen operations.</small></div><Plus size={18}/></div>
+          <div className="admin-control-card-head"><div><b>Add a supplier</b><small>Save a wholesaler or local ingredient or packaging contact for dessert production.</small></div><Plus size={18}/></div>
           <form className="admin-control-form-grid" onSubmit={addSupplier}>
             <label>Supplier name<input required minLength={2} maxLength={120} value={supplierDraft.name} onChange={event => setSupplierDraft(current => ({ ...current, name: event.target.value }))} placeholder="e.g. Local chicken wholesaler"/></label>
             <label>Platform code<input maxLength={64} value={supplierDraft.platform_code} onChange={event => setSupplierDraft(current => ({ ...current, platform_code: event.target.value }))} placeholder="Optional supplier reference"/></label>
@@ -623,13 +623,13 @@ export default function AdminControlCenter({ actorId }: { actorId: string }) {
         <div className="admin-control-metrics compact">
           <article><span><Wallet size={16}/> Delivered sales</span><strong>{money(profitData.revenue)}</strong><small>Product subtotal, not all placed orders</small></article>
           <article><span><Boxes size={16}/> Known product cost</span><strong>{money(profitData.knownCost)}</strong><small>{profitData.knownLines} item lines with cost</small></article>
-          <article><span><IndianRupee size={16}/> Recorded expenses</span><strong>{money(profitData.expenseTotal)}</strong><small>{expenses.length} expense entries loaded</small></article>
+          <article><span><Banknote size={16}/> Recorded expenses</span><strong>{money(profitData.expenseTotal)}</strong><small>{expenses.length} expense entries loaded</small></article>
           <article><span><BarChart3 size={16}/> Gross / net estimate</span><strong>{profitData.netEstimate == null ? "Incomplete" : money(profitData.netEstimate)}</strong><small>{profitData.missingLines} item lines missing cost</small></article>
         </div>
         <div className="admin-control-note"><AlertTriangle size={16}/><span>{profitData.missingLines > 0 ? "Profit cannot be finalised: some delivered items have no cost record. Add supplier cost in Inventory. Historical orders without a snapshot use today's product cost as an estimate. " : "All delivered item costs in this period are present. " }This is a management estimate before unrecorded COD, tax, packaging, refund and other business costs; only expenses entered below are deducted.</span></div>
         {profitData.netEstimate != null && <section className="admin-control-card admin-control-finance-breakdown"><div><span>Delivered product revenue</span><b>{money(profitData.revenue)}</b></div><div><span>Recorded item cost</span><b>− {money(profitData.knownCost)}</b></div><div><span>Recorded operating expenses</span><b>− {money(profitData.expenseTotal)}</b></div><div className="grand"><span>Estimated result</span><b>{money(profitData.netEstimate)}</b></div></section>}
         <section className="admin-control-card">
-          <div className="admin-control-card-head"><div><b>Record a kitchen or business expense</b><small>Track food ingredients, packaging, kitchen operations, courier, marketing and other costs in one ledger.</small></div><Plus size={18}/></div>
+          <div className="admin-control-card-head"><div><b>Record a business expense</b><small>Track food ingredients, packaging, dessert production, courier, marketing and other costs in one ledger.</small></div><Plus size={18}/></div>
           <form className="admin-control-form-grid" onSubmit={addExpense}>
             <label>Category<select value={expenseDraft.category} onChange={event => setExpenseDraft(current => ({ ...current, category: event.target.value }))}>{EXPENSE_CATEGORIES.map(category => <option key={category} value={category}>{category.toUpperCase()}</option>)}</select></label>
             <label>Amount (BDT)<input type="number" min="0.01" step="0.01" required value={expenseDraft.amount} onChange={event => setExpenseDraft(current => ({ ...current, amount: event.target.value }))} placeholder="0.00"/></label>
