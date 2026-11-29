@@ -1,7 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import "./storefront-upgrade.css";
-import "./miss-can-cake-redesign.css";
 import "./mellow-maximalist.css";
 import PwaInstallManager from "../components/PwaInstallManager";
 export const viewport: Viewport={width:"device-width",initialScale:1,themeColor:"#3b1b38"};

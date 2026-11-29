@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Cloud Momos Menu",
+  title: "Mellow & Co. Menu",
   robots: { index: false, follow: false },
 };
 
