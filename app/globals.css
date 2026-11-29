@@ -959,3 +959,72 @@ body{background:#f6f1e7;color:#2e332e}
   .mcc-hero{background:linear-gradient(155deg,#f7f3e9,#eee8db)}
   .mcc-matcha-section{background:#edf0e6}
 }
+
+
+/* Miss Can Cake — final consistency pass */
+:root{
+  --mcc-forest:#203f34;
+  --mcc-forest-dark:#172f28;
+  --mcc-matcha:#aab493;
+  --mcc-matcha-dark:#879574;
+  --mcc-ivory:#f6f1e7;
+  --mcc-white:#fffdf8;
+  --mcc-cocoa:#6d5140;
+  --mcc-muted:#77796f;
+  --mcc-border:#e6dfd3;
+}
+.cm{font-family:Arial,'Helvetica Neue',sans-serif; color:var(--mcc-forest); background:var(--mcc-ivory)}
+.cm-header{min-height:78px;padding-inline:clamp(18px,4vw,58px);box-shadow:0 4px 22px rgba(32,63,52,.035)}
+.cm-logo{display:flex;flex-direction:column;gap:1px;text-decoration:none;line-height:.9;letter-spacing:.16em}
+.cm-logo span{font-family:Arial,sans-serif;font-size:9px;font-weight:700;letter-spacing:.38em}
+.cm-logo b{font-family:Georgia,'Times New Roman',serif;font-size:20px;letter-spacing:.09em;font-weight:600}
+.cm-header nav{gap:clamp(13px,2vw,27px)}
+.cm-header nav a{font-size:10px;font-weight:700;letter-spacing:.035em;text-decoration:none;transition:color .2s}
+.cm-icon{border:1px solid var(--mcc-border);background:var(--mcc-white);border-radius:50%;width:44px;height:44px}
+.cm-top{font-size:9px;letter-spacing:.19em}
+.cm-hero-copy{max-width:570px}
+.cm-section-title{max-width:760px;margin-inline:auto;text-align:center}
+.cm-section-title>span{color:#758365;font-size:9px;letter-spacing:.2em;font-weight:800}
+.cm-section-title>p{color:var(--mcc-muted);font-size:13px;line-height:1.8}
+.mcc-collection{border-radius:5px;box-shadow:0 14px 36px rgba(32,63,52,.08)}
+.mcc-collection h3{font-weight:500}
+.mcc-products-section .cm-section-title{margin-bottom:30px}
+.mcc-feature-image{border-radius:5px;box-shadow:0 16px 40px rgba(32,63,52,.08)}
+.mcc-product-card{border-radius:5px;box-shadow:0 8px 25px rgba(32,63,52,.055);transition:transform .25s,box-shadow .25s}
+.mcc-product-card:hover{transform:translateY(-4px);box-shadow:0 17px 38px rgba(32,63,52,.11)}
+.mcc-product-card .cm-food-photo{position:relative}
+.mcc-product-card .cm-food-photo img{transition:transform .45s}
+.mcc-product-card:hover .cm-food-photo img{transform:scale(1.035)}
+.mcc-product-card .cm-card-body{display:flex;flex-direction:column;min-height:245px}
+.mcc-product-card .cm-card-actions{margin-top:auto;padding-top:15px;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.mcc-product-card .cm-card-actions button{min-height:43px}
+.cm-menu-empty{max-width:900px;margin:22px auto;padding:34px 20px;text-align:center;border-radius:5px}
+.cm-ads{padding:70px clamp(18px,5vw,70px)}
+.cm-faq{max-width:1050px;margin:55px auto;padding:clamp(25px,4vw,48px);border-radius:5px;box-shadow:0 12px 35px rgba(32,63,52,.045)}
+.cm-faq p{color:#656c63;font-size:12px;line-height:1.85;border-bottom:1px solid var(--mcc-border);padding:13px 0}
+.cm-faq p:last-child{border-bottom:0}
+.cm-checkout,.cm-drawer{background:var(--mcc-white);color:var(--mcc-forest);border:1px solid var(--mcc-border);border-radius:8px}
+.cm-checkout label{color:var(--mcc-forest);font-size:11px;font-weight:700}
+.cm-checkout input,.cm-checkout select,.cm-checkout textarea{border:1px solid #dcd6ca;border-radius:4px;background:#fffefa;color:#303a32}
+.cm-checkout .cm-btn:disabled{opacity:.55;cursor:not-allowed}
+.cm-footer{padding:50px 20px 35px;text-align:center}
+.cm-footer .cm-logo{align-items:center}
+.cm-footer p{color:#d2d9ce;font-family:Georgia,serif;font-style:italic}
+.cm-footer small{letter-spacing:.04em}
+@media(max-width:900px){
+ .cm-header{padding-inline:18px}
+ .cm-header nav{gap:16px}
+ .mcc-product-card .cm-card-body{min-height:220px}
+}
+@media(max-width:680px){
+ .cm-header{min-height:66px;gap:12px}
+ .cm-logo b{font-size:17px}
+ .cm-top{font-size:8px;letter-spacing:.12em}
+ .cm-header nav a{font-size:9px}
+ .cm-section-title>p{font-size:11px}
+ .mcc-products-section .cm-section-title{margin-bottom:22px}
+ .mcc-product-card .cm-card-body{min-height:205px}
+ .cm-ads{padding:42px 16px}
+ .cm-faq{margin:28px 13px;padding:23px 18px}
+ .cm-faq p{font-size:10px}
+}
