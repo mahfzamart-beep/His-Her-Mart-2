@@ -1,6 +1,7 @@
 import { createClient } from "npm:@supabase/supabase-js@2";
 
 const allowedOrigins = new Set([
+  "https://misscancake.vercel.app",
   "https://cloudmomos.vercel.app",
   "https://his-and-her-mart.vercel.app",
   "http://localhost:3000",
@@ -37,7 +38,7 @@ Deno.serve(async (req: Request) => {
   const orderNumber = typeof body.order_number === "string" ? body.order_number.trim().toUpperCase() : "";
   const phoneRaw = typeof body.customer_phone === "string" ? body.customer_phone.trim() : "";
   const phone = phoneRaw.replace(/[\s()-]/g, "");
-  if (!/^(?:CM|HHM)-[0-9]{6}-[A-F0-9]{6}$/.test(orderNumber)) {
+  if (!/^MCC-[0-9]{6}-[A-F0-9]{6}$/.test(orderNumber)) {
     return json({ error: "Enter the order number exactly as shown in your confirmation." }, 400, origin);
   }
   if (!/^(?:\+?88)?01[3-9][0-9]{8}$/.test(phone)) {
