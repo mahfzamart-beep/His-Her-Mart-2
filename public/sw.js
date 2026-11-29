@@ -1,7 +1,7 @@
-const CACHE_NAME = "miss-can-cake-shell-v2";
+const CACHE_NAME = "mellow-co-shell-v3";
 const SHELL_FILES = [
   "/offline",
-  "/miss-can-cake-app-icon.svg",
+  "/mellow-co-app-icon.svg",
 ];
 
 self.addEventListener("install", (event) => {
@@ -16,7 +16,7 @@ self.addEventListener("activate", (event) => {
   event.waitUntil(
     caches.keys()
       .then((keys) => Promise.all(
-        keys.filter((key) => ((key.startsWith("hhm-shell-") || key.startsWith("miss-can-cake-shell-")) && key !== CACHE_NAME)).map((key) => caches.delete(key))
+        keys.filter((key) => ((key.startsWith("hhm-shell-") || key.startsWith("mellow-co-shell-")) && key !== CACHE_NAME)).map((key) => caches.delete(key))
       ))
       .then(() => self.clients.claim())
   );
@@ -42,7 +42,7 @@ self.addEventListener("fetch", (event) => {
   }
 
   const shouldCache = [
-      "/miss-can-cake-app-icon.svg",
+      "/mellow-co-app-icon.svg",
   ].includes(url.pathname);
 
   if (shouldCache) {
