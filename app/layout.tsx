@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import "./storefront-upgrade.css";
 import "./miss-can-cake-redesign.css";
+import "./shopify-storefront.css";
 import PwaInstallManager from "../components/PwaInstallManager";
 export const viewport: Viewport={width:"device-width",initialScale:1,themeColor:"#2c1c19"};
 export const metadata: Metadata={
