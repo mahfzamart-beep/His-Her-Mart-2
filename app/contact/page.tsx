@@ -19,7 +19,7 @@ export default function ContactPage() {
     <main className="policy-shell">
       <header className="policy-top">
         <Link href="/" className="tracking-back"><ArrowLeft size={16}/> Back to menu</Link>
-        <Link href="/" className="tracking-brand">Miss<span>Can Cake</span><small>MADE WITH LOVE IN SYLHET</small></Link>
+        <Link href="/" className="tracking-brand">Mellow<span>& Co.</span><small>COFFEE · MATCHA · DESSERTS</small></Link>
       </header>
       <article className="policy-card">
         <div className="tracking-icon"><MessageCircle size={24}/></div>
@@ -29,8 +29,8 @@ export default function ContactPage() {
 
         <section className="policy-section">
           <h2>Customer support on WhatsApp</h2>
-          <p>Message us at <strong>+880 1969-419302</strong>. For an existing order, include your order number so our team can assist you more quickly.</p>
-          <a className="policy-link" href="https://wa.me/8801969419302" target="_blank" rel="noreferrer">Start a WhatsApp chat <ArrowRight size={15}/></a>
+          <p>Message us at <strong>+880 1410-025287</strong>. For an existing order, include your order number so our team can assist you more quickly.</p>
+          <a className="policy-link" href="https://wa.me/8801410025287" target="_blank" rel="noreferrer">Start a WhatsApp chat <ArrowRight size={15}/></a>
         </section>
 
         <section className="policy-section">
@@ -39,7 +39,6 @@ export default function ContactPage() {
           <p><Clock3 size={15} /> Sylhet delivery information and order updates</p>
           <p><HelpCircle size={15} /> Checkout, payment and food-order support</p>
         </section>
-
         <section className="policy-section">
           <h2>Useful customer links</h2>
           <Link className="policy-link" href="/track-order">Track your order <ArrowRight size={15}/></Link>
