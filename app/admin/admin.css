@@ -597,3 +597,177 @@
   .admin-control-heading::after{right:-55px;top:-72px}
   .admin-heading{padding:16px;border-radius:16px}
 }
+
+
+/* MISS CAN CAKE — premium dessert studio admin system */
+.admin-shell{
+  --adm-espresso:#2c1c19;
+  --adm-espresso-deep:#211411;
+  --adm-cocoa:#76513d;
+  --adm-cocoa-soft:#9a7963;
+  --adm-champagne:#d7b98c;
+  --adm-cream:#f8f2e9;
+  --adm-paper:#fffdf9;
+  --adm-ink:#332620;
+  --adm-muted:#89796e;
+  --adm-line:#eadfd2;
+  --adm-shadow:0 18px 48px rgba(54,35,26,.075);
+  background:
+    radial-gradient(ellipse at 92% 0%,rgba(215,185,140,.13),transparent 27%),
+    #f8f2e9;
+  color:var(--adm-ink);
+  font-family:"DM Sans",system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+}
+.admin-shell .eyebrow{color:#a77b53;letter-spacing:1.8px}
+.admin-topbar{
+  min-height:82px;padding:14px clamp(16px,4vw,58px);
+  background:
+    radial-gradient(ellipse at 90% -60%,rgba(215,185,140,.22),transparent 38%),
+    linear-gradient(115deg,#211411 0%,#2c1c19 62%,#493126 100%);
+  box-shadow:0 8px 28px rgba(44,28,25,.16);
+}
+.admin-topbar::after{border-color:rgba(215,185,140,.19);box-shadow:0 0 0 24px rgba(215,185,140,.035),0 0 0 48px rgba(215,185,140,.02)}
+.admin-brand-icon{border:1px solid rgba(215,185,140,.5);border-radius:15px;background:#f8f2e9;box-shadow:0 5px 18px rgba(0,0,0,.18)}
+.admin-brand>b{font-size:15px;letter-spacing:1.35px;color:#fffaf4}
+.admin-brand>small{border-color:rgba(215,185,140,.3);background:rgba(215,185,140,.1);color:#e8d4b7;letter-spacing:1.1px}
+.admin-top-actions>span{color:#e4d6c9}
+.admin-top-actions button{border-color:rgba(255,250,244,.2);background:rgba(255,250,244,.075);color:#fffaf4}
+.admin-top-actions button:hover{border-color:rgba(215,185,140,.55);background:rgba(255,250,244,.13)}
+.admin-quick-nav{border-bottom-color:#e9ded2;background:rgba(255,253,249,.94);box-shadow:0 6px 20px rgba(54,35,26,.04)}
+.admin-quick-nav a{color:#76675e;border-radius:999px}
+.admin-quick-nav a:first-child{background:#f2e8db;color:#62432f}
+.admin-quick-nav a:hover{border-color:#ddc7aa;background:#f8efe3;color:#76513d}
+.admin-content{gap:22px;width:min(1480px,100%);padding:30px clamp(14px,3vw,42px) 64px}
+.admin-control-center{
+  border:1px solid rgba(118,81,61,.15);border-radius:25px;
+  background:linear-gradient(180deg,#fffdf9 0%,#fcf8f2 100%);
+  box-shadow:0 22px 60px rgba(54,35,26,.075);
+}
+.admin-control-heading{
+  margin:-1px -1px 0;padding:30px clamp(20px,3.4vw,40px);
+  border-radius:24px 24px 0 0;
+  background:
+    radial-gradient(ellipse at 92% 0%,rgba(215,185,140,.2),transparent 35%),
+    linear-gradient(120deg,#211411 0%,#2c1c19 68%,#4b3327 100%);
+}
+.admin-control-heading::after{border-color:rgba(215,185,140,.23);box-shadow:0 0 0 25px rgba(215,185,140,.04),0 0 0 50px rgba(215,185,140,.025)}
+.admin-control-heading .eyebrow{color:#e0c49c}
+.admin-control-heading h2{color:#fffaf4;letter-spacing:-1.4px}
+.admin-control-heading p:not(.eyebrow){color:#e2d5c9}
+.admin-control-heading-actions>span{border-color:rgba(215,185,140,.3);background:rgba(215,185,140,.1);color:#ead4b4}
+.admin-control-heading-actions button{border-color:rgba(255,250,244,.24);background:rgba(255,250,244,.09);color:#fffaf4}
+.admin-control-heading-actions button:hover{background:rgba(255,250,244,.16)}
+.admin-control-nav{padding:13px clamp(14px,2.5vw,28px);border-bottom:1px solid #eee4d9;background:#fffaf4}
+.admin-control-nav button{min-height:42px;border:1px solid transparent;border-radius:12px;background:#f5eee5;color:#715b4b;font-weight:800}
+.admin-control-nav button:hover{border-color:#dfc9ad;background:#fbf3e8;color:#68452f}
+.admin-control-nav button.active{border-color:#2c1c19;background:#2c1c19;color:#fffaf4;box-shadow:0 8px 18px rgba(44,28,25,.14)}
+.admin-control-center> :not(.admin-control-heading):not(.admin-control-nav){margin-left:clamp(14px,2.5vw,28px);margin-right:clamp(14px,2.5vw,28px)}
+.admin-control-toolbar{margin-top:22px}
+.admin-control-toolbar>div>b{color:#35251f;font-size:14px}
+.admin-control-toolbar>div>small,.admin-control-muted,.admin-control-hint{color:#8b7b70}
+.admin-control-metrics article{
+  border:1px solid #eadfd2;border-radius:18px;
+  background:linear-gradient(155deg,#fffefa 0%,#f8f1e8 100%);
+  box-shadow:0 9px 22px rgba(54,35,26,.045);
+}
+.admin-control-metrics article>span{color:#80634f}
+.admin-control-metrics article>strong{color:#2c1c19;letter-spacing:-1.2px}
+.admin-control-metrics article>small{color:#8e7d71}
+.admin-control-card,.admin-orders-card{
+  border:1px solid #eadfd2;border-radius:19px;background:#fffdf9;
+  box-shadow:0 12px 32px rgba(54,35,26,.045);
+}
+.admin-control-card-head b,.admin-orders-toolbar h2{color:#33231d}
+.admin-control-card-head small{color:#8d7b6f}
+.admin-control-chart .admin-control-bar-col>span{background:linear-gradient(180deg,#c99e70,#76513d)}
+.admin-control-status{border-radius:999px}
+.admin-control-small-btn,.admin-control-outline-btn,.admin-control-text-btn,.admin-product-edit,.admin-secondary-btn{
+  border-color:#e4d5c4;background:#fbf5ed;color:#76513d;
+}
+.admin-control-small-btn:hover,.admin-control-outline-btn:hover,.admin-product-edit:hover,.admin-secondary-btn:hover{border-color:#c8a982;background:#f5e9d9;color:#4b3024}
+.admin-control-actions button,.admin-control-bulk button,.admin-control-form-grid button,.admin-save-note,.admin-product-add,.admin-refresh,.primary-btn{
+  border-color:#2c1c19;background:#2c1c19;color:#fffaf4;
+}
+.admin-control-actions button:hover,.admin-control-bulk button:hover,.admin-control-form-grid button:hover,.admin-save-note:hover,.admin-product-add:hover,.admin-refresh:hover,.primary-btn:hover{
+  border-color:#493126;background:#493126;box-shadow:0 8px 20px rgba(44,28,25,.14)
+}
+.admin-control-cell-input,.admin-control-cell-select{border-color:#e6d9ca!important;background:#fffdf9!important}
+.admin-control-note{border-color:#e7d6bf;background:#fbf3e7;color:#775c43}
+.admin-control-note svg{color:#a7794d}
+.admin-control-live{background:#edf3e9;color:#526d4c}
+.admin-control-paused{background:#f4ece5;color:#8a6a56}
+.admin-heading{
+  padding:23px 25px;border:1px solid #eadfd2;border-radius:20px;
+  background:
+    radial-gradient(ellipse at 95% -20%,rgba(215,185,140,.18),transparent 34%),
+    linear-gradient(120deg,#fffdf9,#f5ede2);
+}
+.admin-heading h1{color:#2c1c19}
+.admin-heading p:not(.eyebrow){color:#89796e}
+.admin-stats article{border:1px solid #eadfd2;border-radius:18px;background:#fffdf9;box-shadow:0 10px 26px rgba(54,35,26,.045)}
+.admin-stats article>svg{color:#9a7658}
+.admin-stats article strong{color:#2c1c19}
+.admin-orders-card{padding:clamp(16px,2.2vw,25px)}
+.admin-orders-toolbar p{color:#8b7b70}
+.admin-export-btn{border-color:#e2cdb4;background:#f8efe4;color:#76513d}
+.admin-export-btn:hover{background:#f1e2cf}
+.admin-search{border-color:#e6d9ca;background:#fffdf9}
+.admin-filters button{border-color:#e8ddd1;background:#f8f2e9;color:#7a6658}
+.admin-filters button.active{border-color:#2c1c19;background:#2c1c19;color:#fffaf4}
+.admin-orders-table thead th,.admin-control-table-wrap thead th{background:#f7f0e7;color:#796354}
+.admin-orders-table tbody tr:hover,.admin-control-table-wrap tbody tr:hover{background:#fcf7f0}
+.admin-empty{color:#8a7a6e}
+.admin-product-form{border-color:#eadfd2;background:#fffaf4}
+.admin-product-import{border-color:#eadfd2;background:#f7f0e7}
+.admin-modal-backdrop{background:rgba(32,20,16,.62);backdrop-filter:blur(7px)}
+.admin-order-modal{border:1px solid #eadfd2;border-radius:23px;background:#fffdf9;box-shadow:0 30px 90px rgba(24,14,10,.3)}
+.admin-modal-head{border-bottom-color:#eee4d9}
+.admin-modal-head h2{color:#2c1c19}
+.admin-brand-mark{border:1px solid #eadfd2;border-radius:22px;background:#fffaf4;box-shadow:0 14px 30px rgba(54,35,26,.08)}
+.admin-login-card{border:1px solid #eadfd2;border-radius:27px;background:#fffdf9;box-shadow:0 24px 70px rgba(54,35,26,.12)}
+.admin-login-shell{background:radial-gradient(ellipse at 50% 5%,rgba(215,185,140,.2),transparent 38%),#f8f2e9}
+.admin-login-card h1{color:#2c1c19;letter-spacing:-1.3px}
+.admin-login-card>small{color:#8b7b70}
+.admin-back{color:#76513d}
+.admin-alert{border-color:#e8d6c6;background:#fbf1e9;color:#7d4934}
+.admin-product-row{border-color:#eadfd2;background:#fffdf9}
+.admin-product-row-copy b{color:#392820}
+.admin-product-row-copy small{color:#8c7b70}
+.admin-product-live{background:#edf3e9;color:#526d4c}
+.admin-product-inactive{background:#f2ebe5;color:#8d6b57}
+.admin-product-delete{border-color:#e6c9c0;background:#fbefec;color:#a14f3e}
+.admin-product-delete:hover{background:#f5dfda}
+.admin-area-targeting{border-color:#e7d9c9;background:#fbf6ef}
+.admin-area-checkbox-grid label{border-color:#e9ddd0;background:#fffdf9}
+.admin-area-checkbox-grid label.selected{border-color:#b99a74;background:#f6ecdf}
+.admin-food-product-note{border-color:#e8d9c6;background:#f7efe4}
+.admin-food-product-note b{color:#6c4935}
+.admin-food-product-note small{color:#8b7666}
+@media(max-width:760px){
+  .admin-topbar{min-height:70px;background:linear-gradient(120deg,#211411,#2c1c19 72%,#493126)}
+  .admin-content{gap:17px;padding:17px 11px 45px}
+  .admin-control-center{border-radius:19px}
+  .admin-control-heading{padding:22px 17px;border-radius:18px 18px 0 0}
+  .admin-control-heading h2{font-size:25px;line-height:1.12}
+  .admin-control-heading-actions{align-items:flex-start;flex-direction:column}
+  .admin-control-nav{gap:7px;padding:10px 11px}
+  .admin-control-nav button{min-height:39px;padding:8px 11px;font-size:10px}
+  .admin-control-center> :not(.admin-control-heading):not(.admin-control-nav){margin-left:11px;margin-right:11px}
+  .admin-control-metrics{gap:9px}
+  .admin-control-metrics article{min-height:116px;padding:13px}
+  .admin-heading{align-items:flex-start;flex-direction:column;padding:17px}
+  .admin-heading h1{font-size:27px}
+  .admin-orders-card{padding:14px;border-radius:17px}
+  .admin-orders-toolbar{align-items:flex-start;flex-direction:column}
+  .admin-order-tools{width:100%;align-items:stretch;flex-direction:column}
+  .admin-order-tools>*{width:100%}
+  .admin-stats{gap:9px}
+  .admin-stats article{min-height:105px;padding:13px}
+  .admin-top-actions>span{display:none}
+}
+@media(max-width:390px){
+  .admin-brand>b{font-size:12px;letter-spacing:.8px}
+  .admin-brand>small{font-size:7px;padding:4px 6px}
+  .admin-top-actions{gap:6px}
+  .admin-top-actions button{min-height:36px;padding:7px 9px;font-size:10px}
+}
