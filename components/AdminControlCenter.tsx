@@ -263,7 +263,7 @@ export default function AdminControlCenter({ actorId }: { actorId: string }) {
     const stock = Number(draft?.stock);
     const cost = draft?.cost.trim() ? Number(draft.cost) : null;
     if (!Number.isInteger(stock) || stock < 0 || stock > 1000000 || (cost != null && (!Number.isFinite(cost) || cost < 0 || cost > 10000000))) {
-      setError("Enter valid kitchen stock and ingredient cost values for " + product.name + ".");
+      setError("Enter valid dessert stock and ingredient cost values for " + product.name + ".");
       return;
     }
     setSaving(true); setError(""); setNotice("");
@@ -447,19 +447,19 @@ export default function AdminControlCenter({ actorId }: { actorId: string }) {
   const nav: { id: Tab; label: string; icon: typeof BarChart3 }[] = [
     { id: "overview", label: "Overview", icon: BarChart3 },
     { id: "orders", label: "Orders & delivery", icon: ClipboardList },
-    { id: "inventory", label: "Kitchen stock", icon: Warehouse },
-    { id: "suppliers", label: "Ingredient suppliers", icon: Truck },
+    { id: "inventory", label: "Dessert stock", icon: Warehouse },
+    { id: "suppliers", label: "Suppliers", icon: Truck },
     { id: "customers", label: "Customers", icon: Users },
-    { id: "finance", label: "Costs & sales", icon: Wallet },
+    { id: "finance", label: "Finance", icon: Wallet },
     { id: "activity", label: "Activity log", icon: Activity }
   ];
 
   return <section className="admin-control-center" id="business-operations">
     <div className="admin-control-heading">
       <div>
-        <p className="eyebrow">MISS CAN CAKE · KITCHEN OPERATIONS</p>
-        <h2>The kitchen, in control.</h2>
-        <p>One place for dessert orders, menu availability, ingredient stock, local delivery, customer care and daily kitchen costs.</p>
+        <p className="eyebrow">MISS CAN CAKE · OWNER STUDIO</p>
+        <h2>A clearer view of your business.</h2>
+        <p>Orders, dessert menu, stock, local delivery, customer care and business costs — all in one place.</p>
       </div>
       <div className="admin-control-heading-actions">
         <span><ShieldCheck size={14}/> Owner workspace</span>
@@ -477,17 +477,17 @@ export default function AdminControlCenter({ actorId }: { actorId: string }) {
       })}
     </nav>
 
-    {loading ? <div className="admin-control-loading"><RefreshCw size={18} className="spin"/> Loading kitchen data securely…</div> : <>
+    {loading ? <div className="admin-control-loading"><RefreshCw size={18} className="spin"/> Loading your business data securely…</div> : <>
       {tab === "overview" && <>
         <div className="admin-control-toolbar">
-          <div><b>Dessert kitchen snapshot</b><small>Calculated from recent dessert orders and current menu records.</small></div>
+          <div><b>Business snapshot</b><small>Calculated from recent dessert orders and current dessert menu records.</small></div>
           <select value={period} onChange={event => setPeriod(event.target.value as "7" | "30" | "all")} aria-label="Dashboard reporting period"><option value="7">Last 7 days</option><option value="30">Last 30 days</option><option value="all">All loaded history</option></select>
         </div>
         <div className="admin-control-metrics">
           <article><span><ClipboardList size={17}/> Orders loaded</span><strong>{rangeOrders.length}</strong><small>{pendingCount} pending · {processingCount} processing · {shippedCount} shipped</small></article>
           <article><span><Wallet size={17}/> Delivered sales</span><strong>{money(deliveredRevenue)}</strong><small>{deliveredOrders.length} delivered orders in selected period</small></article>
           <article><span><Package size={17}/> Active menu items</span><strong>{activeProducts}</strong><small>{outOfStock.length} out of stock · {lowStockProducts.length} at or below threshold</small></article>
-          <article><span><Boxes size={17}/> Known stock cost</span><strong>{money(inventoryValue)}</strong><small>Excludes menu items without a recorded ingredient cost</small></article>
+          <article><span><Boxes size={17}/> Stock value</span><strong>{money(inventoryValue)}</strong><small>Excludes menu items without a recorded ingredient cost</small></article>
         </div>
         <div className="admin-control-two-col">
           <section className="admin-control-card">
@@ -501,7 +501,7 @@ export default function AdminControlCenter({ actorId }: { actorId: string }) {
             <label className="admin-control-inline-label">Low stock threshold <input type="number" min="0" max="10000" value={stockThreshold} onChange={event => setStockThreshold(event.target.value)}/></label>
             {lowStockProducts.length === 0 ? <p className="admin-control-empty-line"><CheckCircle2 size={16}/> No active products need a stock alert.</p> :
               <div className="admin-control-compact-list">{lowStockProducts.slice(0, 6).map(product => <div key={product.id}><span>{product.name}<small>{product.sku || "No menu code"}</small></span><b className={product.stock_quantity <= 0 ? "danger" : "warning"}>{product.stock_quantity <= 0 ? "Out of stock" : product.stock_quantity + " left"}</b></div>)}</div>}
-            <button type="button" className="admin-control-text-btn" onClick={() => setTab("inventory")}>Open kitchen stock <ChevronDown size={14}/></button>
+            <button type="button" className="admin-control-text-btn" onClick={() => setTab("inventory")}>Manage dessert stock <ChevronDown size={14}/></button>
           </section>
         </div>
         <div className="admin-control-two-col">
@@ -557,7 +557,7 @@ export default function AdminControlCenter({ actorId }: { actorId: string }) {
       </>}
 
       {tab === "inventory" && <>
-        <div className="admin-control-toolbar"><div><b>Dessert stock & ingredient cost</b><small>Update dessert cup stock, ingredient cost estimates and supplier mapping.</small></div><span className="admin-control-count">{lowStockProducts.length} stock alerts</span></div>
+        <div className="admin-control-toolbar"><div><b>Dessert stock & unit cost</b><small>Update dessert cup stock, ingredient cost estimates and supplier mapping.</small></div><span className="admin-control-count">{lowStockProducts.length} stock alerts</span></div>
         <div className="admin-control-search"><Search size={16}/><input value={inventorySearch} onChange={event => setInventorySearch(event.target.value)} placeholder="Search dessert item or SKU"/></div>
         <section className="admin-control-card">
           <div className="admin-control-table-wrap"><table><thead><tr><th>Product</th><th>Price</th><th>Cups in stock</th><th>Ingredient cost per cup (BDT)</th><th>Ingredient supplier</th><th></th></tr></thead><tbody>
@@ -576,7 +576,7 @@ export default function AdminControlCenter({ actorId }: { actorId: string }) {
       </>}
 
       {tab === "suppliers" && <>
-        <div className="admin-control-toolbar"><div><b>Ingredient supplier directory</b><small>Manage local ingredient, packaging and kitchen supply contacts.</small></div><span className="admin-control-count">{suppliers.filter(item => item.is_active).length} active suppliers</span></div>
+        <div className="admin-control-toolbar"><div><b>Supplier directory</b><small>Manage local ingredient, packaging and dessert supply contacts.</small></div><span className="admin-control-count">{suppliers.filter(item => item.is_active).length} active suppliers</span></div>
         <div className="admin-control-supplier-grid">
           {suppliers.map(supplier => <article className="admin-control-card admin-control-supplier-card" key={supplier.id}>
             <div className="admin-control-card-head"><div><b>{supplier.name}</b><small>{supplier.platform_code || "Manual supplier"}</small></div><span className={supplier.is_active ? "admin-control-live" : "admin-control-paused"}>{supplier.is_active ? "Active" : "Paused"}</span></div>
@@ -588,7 +588,7 @@ export default function AdminControlCenter({ actorId }: { actorId: string }) {
           </article>)}
         </div>
         <section className="admin-control-card">
-          <div className="admin-control-card-head"><div><b>Add an ingredient supplier</b><small>Save a wholesaler or local food-supply contact for kitchen operations.</small></div><Plus size={18}/></div>
+          <div className="admin-control-card-head"><div><b>Add an supplier</b><small>Save a wholesaler or local food-supply contact for kitchen operations.</small></div><Plus size={18}/></div>
           <form className="admin-control-form-grid" onSubmit={addSupplier}>
             <label>Supplier name<input required minLength={2} maxLength={120} value={supplierDraft.name} onChange={event => setSupplierDraft(current => ({ ...current, name: event.target.value }))} placeholder="e.g. Local chicken wholesaler"/></label>
             <label>Platform code<input maxLength={64} value={supplierDraft.platform_code} onChange={event => setSupplierDraft(current => ({ ...current, platform_code: event.target.value }))} placeholder="Optional supplier reference"/></label>
@@ -619,7 +619,7 @@ export default function AdminControlCenter({ actorId }: { actorId: string }) {
       </>}
 
       {tab === "finance" && <>
-        <div className="admin-control-toolbar"><div><b>Sales & kitchen cost tracker</b><small>Delivered dessert sales, known ingredient costs and recorded operating expenses.</small></div><select value={period} onChange={event => setPeriod(event.target.value as "7" | "30" | "all")}><option value="7">Last 7 days</option><option value="30">Last 30 days</option><option value="all">All loaded history</option></select></div>
+        <div className="admin-control-toolbar"><div><b>Sales & business cost tracker</b><small>Delivered dessert sales, known ingredient costs and recorded operating expenses.</small></div><select value={period} onChange={event => setPeriod(event.target.value as "7" | "30" | "all")}><option value="7">Last 7 days</option><option value="30">Last 30 days</option><option value="all">All loaded history</option></select></div>
         <div className="admin-control-metrics compact">
           <article><span><Wallet size={16}/> Delivered sales</span><strong>{money(profitData.revenue)}</strong><small>Product subtotal, not all placed orders</small></article>
           <article><span><Boxes size={16}/> Known product cost</span><strong>{money(profitData.knownCost)}</strong><small>{profitData.knownLines} item lines with cost</small></article>
@@ -642,7 +642,7 @@ export default function AdminControlCenter({ actorId }: { actorId: string }) {
             <div className="wide"><button type="submit" disabled={saving}><Plus size={15}/> Save expense</button></div>
           </form>
         </section>
-        <section className="admin-control-card"><div className="admin-control-card-head"><div><b>Kitchen expense ledger</b><small>Most recent recorded operating expenses</small></div><Wallet size={18}/></div>
+        <section className="admin-control-card"><div className="admin-control-card-head"><div><b>Business expense ledger</b><small>Most recent recorded operating expenses</small></div><Wallet size={18}/></div>
           <div className="admin-control-table-wrap"><table><thead><tr><th>Date</th><th>Expense</th><th>Category</th><th>Supplier</th><th>Method</th><th>Amount</th></tr></thead><tbody>
             {expenses.map(expense => <tr key={expense.id}><td>{shortDate(expense.incurred_on)}</td><td><b>{expense.description}</b><small>{expense.reference || ""}</small></td><td>{expense.category}</td><td>{expense.supplier?.name || "—"}</td><td>{expense.payment_method || "—"}</td><td>{money(expense.amount)}</td></tr>)}
             {expenses.length === 0 && <tr><td colSpan={6}>No expenses have been entered yet.</td></tr>}
@@ -651,7 +651,7 @@ export default function AdminControlCenter({ actorId }: { actorId: string }) {
       </>}
 
       {tab === "activity" && <>
-        <div className="admin-control-toolbar"><div><b>Kitchen activity log</b><small>Records important actions performed from this control centre.</small></div><span className="admin-control-count">{activity.length} events loaded</span></div>
+        <div className="admin-control-toolbar"><div><b>Admin activity log</b><small>Records important actions performed from this control centre.</small></div><span className="admin-control-count">{activity.length} events loaded</span></div>
         <section className="admin-control-card"><div className="admin-control-timeline">
           {activity.map(row => <article key={row.id}><span><Activity size={15}/></span><div><b>{row.summary}</b><small>{row.action} · {row.entity_type}{row.entity_id ? " · " + row.entity_id.slice(0, 8) : ""}</small><time>{fullDate(row.created_at)}</time></div></article>)}
           {activity.length === 0 && <p className="admin-control-empty-line">No activity recorded by the new control centre yet.</p>}
