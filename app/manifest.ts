@@ -9,8 +9,8 @@ export default function manifest(): MetadataRoute.Manifest {
     start_url: "/",
     display: "standalone",
     display_override: ["standalone", "minimal-ui"],
-    background_color: "#f7f5ef",
-    theme_color: "#56634f",
+    background_color: "#fff3df",
+    theme_color: "#3b1b38",
     categories: ["food", "food-and-drink"],
     icons: [
       { src: "/mellow-co-app-icon.svg", sizes: "any", type: "image/svg+xml", purpose: "any" }
