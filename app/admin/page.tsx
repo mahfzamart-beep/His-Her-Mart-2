@@ -7,7 +7,7 @@ import { supabase } from "../../lib/supabase";
 import { ArrowLeft, Boxes, CheckCircle2, ClipboardList, LogOut, PackageCheck, RefreshCw, Search, ShieldAlert, Trash2, Truck } from "lucide-react";
 import AdminProductImport from "../../components/AdminProductImport";
 import AdminControlCenter from "../../components/AdminControlCenter";
-import MissCanCakeAdmin from "../../components/CloudMomosAdmin";
+import MissCanCakeAdmin from "../../components/MissCanCakeAdmin";
 
 type OrderItem = { id: string; product_id: string | null; product_name: string; product_sku: string | null; unit_price: number; quantity: number; line_total: number; fulfillment_source: string; supplier_product_code: string | null; supplier_product_url: string | null };
 type Order = {
