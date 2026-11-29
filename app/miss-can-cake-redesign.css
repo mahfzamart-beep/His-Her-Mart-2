@@ -286,3 +286,34 @@ body{background:var(--mc-cream);color:var(--mc-ink)}
 .mc-hero-price strong{font-family:'Playfair Display',serif;font-size:30px;color:#2c1c19}
 .mc-hero-price span{font-size:9px;font-weight:800;letter-spacing:1.6px;color:#76513d}
 @media(max-width:680px){.cm-hero{background:linear-gradient(160deg,#f8f2e9,#fffaf4)}.cm-hero h1{font-size:clamp(44px,11vw,66px);letter-spacing:-1.8px}.cm-hero-art{border-radius:28px}.mc-hero-price{margin:14px 0}}
+
+
+/* Miss Can Cake — customer-first discovery and mobile polish */
+.mcc-customer-promises{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;max-width:1120px;margin:0 auto 26px}
+.mcc-customer-promises>div{display:flex;align-items:center;gap:12px;padding:15px 17px;border:1px solid #e9ddcf;border-radius:16px;background:#fffdf9;box-shadow:0 8px 24px rgba(44,28,25,.035)}
+.mcc-customer-promises>div>svg{width:21px;height:21px;flex:0 0 auto;color:#76513d;stroke-width:1.7}
+.mcc-customer-promises span{display:grid;gap:4px}
+.mcc-customer-promises b{color:#2c1c19;font-size:11px;font-weight:800}
+.mcc-customer-promises small{color:#806e61;font-size:9px}
+.mcc-menu-search{display:flex;align-items:center;gap:11px;max-width:760px;min-height:56px;margin:0 auto 38px;padding:0 17px;border:1px solid #e7d9ca;border-radius:999px;background:#fffdf9;box-shadow:0 10px 28px rgba(44,28,25,.055);color:#76513d}
+.mcc-menu-search input{width:100%;min-width:0;border:0;outline:0;background:transparent;color:#2c1c19;font:500 12px 'DM Sans',sans-serif}
+.mcc-menu-search input::placeholder{color:#a39285}
+.mcc-menu-search button{padding:7px 11px;border:0;border-radius:999px;background:#eee1d3;color:#5d3d2e;font-size:9px;font-weight:800}
+.mcc-menu-search>span{flex:0 0 auto;padding-left:12px;border-left:1px solid #e7d9ca;color:#806e61;font-size:9px;font-weight:800}
+.mcc-products-section{scroll-margin-top:105px}
+.mcc-product-card{height:100%;display:flex;flex-direction:column}
+.mcc-product-card .cm-card-body{display:flex;flex:1;flex-direction:column}
+.mcc-product-card .cm-card-actions{margin-top:auto}
+.mcc-product-card .cm-food-photo img{object-position:center}
+.cm-checkout input:invalid:not(:placeholder-shown),.cm-checkout textarea:invalid:not(:placeholder-shown){border-color:#d58b82}
+.cm-checkout button:disabled{opacity:.62;cursor:not-allowed}
+@media(max-width:760px){
+ .mcc-customer-promises{grid-template-columns:1fr;gap:8px;margin:0 auto 20px}
+ .mcc-customer-promises>div{padding:11px 13px;border-radius:13px}
+ .mcc-customer-promises>div>svg{width:18px;height:18px}
+ .mcc-customer-promises b{font-size:10px}.mcc-customer-promises small{font-size:8px}
+ .mcc-menu-search{min-height:49px;margin-bottom:28px;padding:0 13px;gap:8px}
+ .mcc-menu-search input{font-size:11px}
+ .mcc-menu-search>span{font-size:8px;padding-left:8px}
+}
+@media(hover:none){.cm-card:hover{transform:none}.cm-card:hover .cm-food-photo img{transform:none}}
