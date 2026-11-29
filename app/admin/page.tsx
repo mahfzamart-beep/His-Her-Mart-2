@@ -233,7 +233,7 @@ export default function AdminPage() {
       ? `\n\nThis product is linked to ${count} saved order item(s). Their saved product name, SKU, price and quantity will remain in order history.`
       : "";
     const confirmed = window.confirm(
-      `Permanently remove "${product.name}" from the Miss Can Cake menu?${historyWarning}\\n\\nThis menu item will no longer be available to customers. This action cannot be undone.`
+      `Permanently remove "${product.name}" from the Mellow & Co. menu?${historyWarning}\\n\\nThis menu item will no longer be available to customers. This action cannot be undone.`
     );
 
     if (!confirmed) {
@@ -380,8 +380,8 @@ export default function AdminPage() {
   if (!session || !authorized) return <main className="admin-shell admin-login-shell">
     <a className="admin-back" href="/"><ArrowLeft size={15} /> Back to menu</a>
     <section className="admin-login-card">
-      <img className="admin-brand-mark" src="/miss-can-cake-app-icon.svg" alt="Miss Can Cake" />
-      <p className="eyebrow">MISS CAN CAKE · OWNER ACCESS</p>
+      <img className="admin-brand-mark" src="/miss-can-cake-app-icon.svg" alt="Mellow & Co." />
+      <p className="eyebrow">MELLOW & CO. · OWNER ACCESS</p>
       <h1>Admin sign in</h1>
       <p className="admin-muted">Secure access for authorised store administrators only.</p>
       {session && !authorized && <div className="admin-alert"><ShieldAlert size={17} /> {error || "This account is not an administrator."}</div>}
@@ -399,7 +399,7 @@ export default function AdminPage() {
 
   return <main className="admin-shell">
     <header className="admin-topbar">
-      <a className="admin-brand" href="/"><img className="admin-brand-icon" src="/miss-can-cake-app-icon.svg" alt="" /><b>MISS CAN CAKE</b><small>OWNER STUDIO</small></a>
+      <a className="admin-brand" href="/"><img className="admin-brand-icon" src="/miss-can-cake-app-icon.svg" alt="" /><b>MELLOW & CO.</b><small>OWNER STUDIO</small></a>
       <div className="admin-top-actions"><span>{session.user.email}</span><button onClick={refresh} aria-label="Refresh orders"><RefreshCw size={16}/></button><button onClick={signOut}><LogOut size={16}/> Sign out</button></div>
     </header>
     <nav className="admin-quick-nav" aria-label="Admin section shortcuts">
@@ -412,7 +412,7 @@ export default function AdminPage() {
     <div className="admin-content">
       <AdminControlCenter actorId={session.user.id} />
       <MissCanCakeAdmin />
-      <div className="admin-heading"><div><p className="eyebrow">MISS CAN CAKE · OWNER STUDIO</p><h1>Your dessert business, in control.</h1><p>Manage orders, menu, stock, Sylhet delivery and customer care from one place.</p></div><button className="admin-refresh" onClick={refresh}><RefreshCw size={15}/> Refresh</button></div>
+      <div className="admin-heading"><div><p className="eyebrow">MELLOW & CO. · OWNER STUDIO</p><h1>Your dessert business, in control.</h1><p>Manage orders, menu, stock, Sylhet delivery and customer care from one place.</p></div><button className="admin-refresh" onClick={refresh}><RefreshCw size={15}/> Refresh</button></div>
       {error && <div className="admin-alert"><ShieldAlert size={17}/>{error}</div>}
       <section className="admin-stats">
         <article><ClipboardList/><span>Total orders</span><strong>{counts.total}</strong></article>
@@ -439,7 +439,7 @@ export default function AdminPage() {
         <div className="admin-product-list">{categories.map(category=><article key={category.id} className="admin-product-row"><div className="admin-product-row-copy"><b>{category.name}</b><small>Menu display order: {category.sort_order}</small><span className={category.is_active ? "admin-product-live" : "admin-product-inactive"}>{category.is_active ? "Visible on storefront" : "Hidden from storefront"}</span></div><button className="admin-product-edit" onClick={()=>openEditCategory(category)}>Edit</button></article>)}</div>
       </section>
     {categoryEditorOpen && <div className="admin-modal-backdrop" onClick={()=>setCategoryEditorOpen(false)}><section className="admin-order-modal admin-product-editor" onClick={e=>e.stopPropagation()}><div className="admin-modal-head"><div><p className="eyebrow">DESSERT MENU CATEGORIES</p><h2>{categoryForm.id ? "Edit category" : "Add category"}</h2><small>Hidden categories stay attached to existing products.</small></div><button onClick={()=>setCategoryEditorOpen(false)}>×</button></div><form onSubmit={saveCategory} className="admin-product-form"><label>Category name<input required minLength={2} maxLength={80} value={categoryForm.name} onChange={e=>setCategoryForm(current=>({...current,name:e.target.value}))} placeholder="e.g. Desserts"/></label><label>Description<textarea rows={3} maxLength={1000} value={categoryForm.description} onChange={e=>setCategoryForm(current=>({...current,description:e.target.value}))} placeholder="Short category description"/></label><label>Category image URL<input type="url" value={categoryForm.image_url} onChange={e=>setCategoryForm(current=>({...current,image_url:e.target.value}))} placeholder="https://…"/></label><div className="admin-product-form-grid"><label>Display order<input type="number" min="0" max="10000" step="1" value={categoryForm.sort_order} onChange={e=>setCategoryForm(current=>({...current,sort_order:e.target.value}))}/></label><label className="admin-category-visible"><span>Visible on storefront</span><input type="checkbox" checked={categoryForm.is_active} onChange={e=>setCategoryForm(current=>({...current,is_active:e.target.checked}))}/></label></div>{error&&<p className="admin-error" role="alert">{error}</p>}<div className="admin-product-form-actions"><button type="button" className="admin-secondary-btn" onClick={()=>setCategoryEditorOpen(false)}>Cancel</button><button type="submit" className="admin-product-add" disabled={busy}>{busy ? "Saving…" : categoryForm.id ? "Save category" : "Create category"}</button></div></form></section></div>}
-    {productEditorOpen && <div className="admin-modal-backdrop" onClick={()=>setProductEditorOpen(false)}><section className="admin-order-modal admin-product-editor" onClick={e=>e.stopPropagation()}><div className="admin-modal-head"><div><p className="eyebrow">MISS CAN CAKE · MENU MANAGEMENT</p><h2>{productForm.id ? "Edit menu item" : "Add menu item"}</h2><small>Changes are saved to the live dessert menu.</small></div><button onClick={()=>setProductEditorOpen(false)}>×</button></div><form onSubmit={saveProduct} className="admin-product-form">
+    {productEditorOpen && <div className="admin-modal-backdrop" onClick={()=>setProductEditorOpen(false)}><section className="admin-order-modal admin-product-editor" onClick={e=>e.stopPropagation()}><div className="admin-modal-head"><div><p className="eyebrow">MELLOW & CO. · MENU MANAGEMENT</p><h2>{productForm.id ? "Edit menu item" : "Add menu item"}</h2><small>Changes are saved to the live dessert menu.</small></div><button onClick={()=>setProductEditorOpen(false)}>×</button></div><form onSubmit={saveProduct} className="admin-product-form">
       <label>Product name<input required minLength={2} maxLength={140} value={productForm.name} onChange={e=>setProductForm(current=>({...current,name:e.target.value}))} placeholder="e.g. Miss Tiramisu"/></label>
       <label>Menu category<select value={productForm.category_id} onChange={e=>changeProductCategory(e.target.value)}><option value="">Choose a menu category</option>{categories.filter(category=>category.is_active).map(category=><option key={category.id} value={category.id}>{category.name}</option>)}</select></label>
       <div className="admin-product-form-grid">
