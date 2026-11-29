@@ -101,7 +101,7 @@ export default function Home(){
  const subtotal=lines.reduce((s,l)=>s+l.quantity*Number(l.product.price),0);
  const chosenArea=areas.find(a=>a.id===areaId);
  const total=subtotal+Number(chosenArea?.delivery_charge||0);
- const update=(id:string,delta:number)=>setCart(old=>{const next={...old};const q=(next[id]||0)+delta;const product=products.find(p=>p.id===id);if(q<=0)delete next[id];else next[id]=Math.min(10,Number(product?.stock_quantity||10),q);return next});
+ const update=(id:string,delta:number)=>setCart(old=>{const next={...old};const q=(next[id]||0)+delta;const product=products.find(p=>p.id===id);if(q<=0)delete next[id];else next[id]=Math.min(10,product?Number(product.stock_quantity):10,q);return next});
  const buyNow=(id:string)=>{setBuyNowProductId(id);setBuyNowQuantity(1);setCartOpen(false);setError("");setCheckout(true)};
  const placeOrder=async(e:FormEvent)=>{
   e.preventDefault();setError("");
