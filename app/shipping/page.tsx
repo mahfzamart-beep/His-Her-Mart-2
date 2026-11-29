@@ -36,7 +36,7 @@ export default function ShippingPage() {
           <p>Use the order number from your confirmation and the same mobile number used at checkout to check your order status.</p>
           <Link className="policy-link" href="/track-order">Track your order <ArrowRight size={15}/></Link>
         </section>
-        <p className="policy-updated">Need help? Contact Miss Can Cake on <a href="https://wa.me/8801969419302" target="_blank" rel="noreferrer">WhatsApp +8801969419302</a>.</p>
+        <p className="policy-updated">Need help? Contact Miss Can Cake on <a href="https://wa.me/8801410025287" target="_blank" rel="noreferrer">WhatsApp +8801410025287</a>.</p>
         <Link href="/faq" className="policy-secondary">Read dessert FAQs</Link>
       </article>
     </main>
