@@ -140,7 +140,7 @@ export default function Home(){
    "TOTAL: "+money(order.total),
    "",
    "Customer placed this order through the Miss Can Cake website."
-  ].join("\\n");
+  ].join("\n");
   const waUrl="https://wa.me/8801410025287?text="+encodeURIComponent(orderMessage);
   setWhatsappUrl(waUrl);
   setSuccess("Your order "+order.order_number+" has been received. Total: "+money(order.total));
