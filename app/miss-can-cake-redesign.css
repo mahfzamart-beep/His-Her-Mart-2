@@ -326,3 +326,45 @@ body{background:var(--mc-cream);color:var(--mc-ink)}
 .mcc-footer-links a:hover{color:#d8b99c;text-decoration:underline}
 .cm-faq a{color:#76513d;font-weight:800;text-decoration-thickness:1px;text-underline-offset:3px}
 @media(max-width:680px){.mcc-footer-links{gap:9px 15px}.mcc-footer-links a{font-size:9px}}
+
+
+/* Mellow & Co. — calm, modern café identity */
+:root{--mc-cream:#f7f5ef;--mc-paper:#fffefa;--mc-cocoa:#302d27;--mc-cocoa-dark:#24251f;--mc-rose:#78866f;--mc-rose-dark:#56634f;--mc-blush:#e8ece3;--mc-line:#e5e5dc;--mc-muted:#77796f;--mc-shadow:0 22px 60px rgba(45,53,42,.08)}
+html{scroll-padding-top:104px}body{background:var(--mc-cream);color:var(--mc-cocoa)}
+.cm{background:var(--mc-cream);color:var(--mc-cocoa);font-family:'DM Sans',sans-serif}
+.cm-top{background:#30392f;color:#f7f5ef}.cm-top span{color:#d5dfcc}
+.cm-header{background:rgba(247,245,239,.94);border-bottom:1px solid #e6e7df}
+.cm-logo{color:#30392f;font-family:'Playfair Display',serif;font-size:26px;line-height:.95;letter-spacing:-.7px}
+.cm-logo span{font-family:'DM Sans',sans-serif;color:#78866f;font-size:7px;font-style:normal;letter-spacing:1.35px;line-height:1.5;font-weight:800}
+.cm-logo b{color:#30392f;font-size:24px;font-weight:700;letter-spacing:-.8px}
+.cm-header nav a{color:#5e6258}.cm-header nav a:after{background:#78866f}.cm-header nav a:hover{color:#56634f}
+.cm-icon{background:#56634f;color:#fffefa;border-color:#56634f}.cm-icon:hover{background:#30392f;color:#fff}.cm-icon i{background:#c49a72;border-color:#f7f5ef}
+.cm-hero{min-height:620px;background:radial-gradient(ellipse at 8% 90%,rgba(120,134,111,.13),transparent 34%),linear-gradient(115deg,#f7f5ef 0%,#fbfaf6 55%,#e9ede5 100%)}
+.cm-hero h1{color:#30392f;font-family:'Playfair Display',serif;font-weight:600;letter-spacing:-2.7px}.cm-hero h1 em{color:#78866f}
+.cm-kicker,.cm-section-title>span,.cm-menu-category-head>div>span{color:#68775f}.cm-kicker:before{background:#c49a72}.cm-hero-copy>p{color:#6f746a}
+.cm-hero-art{border-radius:30px 30px 110px 30px;background:#e3e8df;box-shadow:0 26px 65px rgba(48,57,47,.13)}
+.cm-btn{background:#56634f;border-color:#56634f;color:#fffefa;box-shadow:0 10px 22px rgba(86,99,79,.16)}.cm-btn:hover{background:#30392f;border-color:#30392f}.cm-hero-secondary{color:#56634f}
+.cm-trust-strip{background:#fffefa;border-block-color:#e6e7df}.cm-trust-strip>div>span{background:#e8ece3}
+.cm-menu{background:#f7f5ef}.cm-section-title h2,.cm-menu-category-head h3,.cm-card h3,.cm-faq h2{color:#30392f}
+.cm-section-title h2 em,.cm-faq h2 em{color:#78866f}.cm-card{background:#fffefa;border-color:#e5e5dc;box-shadow:0 10px 30px rgba(48,57,47,.045)}
+.cm-card:hover{border-color:#cbd4c4;box-shadow:0 18px 38px rgba(48,57,47,.09)}
+.cm-food-photo{background:radial-gradient(circle at 50% 50%,#fffefa 0%,#e8ece3 67%,#dce3d6 100%)}
+.cm-food-photo small{color:#56634f;border-color:#e1e6dc;background:rgba(255,254,250,.94)}
+.cm-card-foot b{color:#68775f}.cm-card-actions button,.cm-card-actions .cm-buy-button{background:#56634f;border-color:#56634f;border-radius:999px}
+.cm-card-actions .cm-buy-button{background:#c49a72;border-color:#c49a72;color:#fff}.cm-card-actions button:hover:not(:disabled){background:#30392f;border-color:#30392f}
+.cm-ads{background:#edf0e9}.cm-service-areas,.cm-ad-card{border-color:#dfe4da;background:#fffefa}
+.cm-service-head span,.cm-ad-card .cm-ad-cta{color:#68775f}.cm-area-chips button:hover,.cm-area-chips button.active{background:#56634f;border-color:#56634f}
+.cm-about{background:linear-gradient(130deg,#30392f,#56634f 72%,#71816a)}.cm-about-intro h2 em{color:#d8dfd1}
+.cm-about .cm-kicker,.cm-about-card>small{color:#d8dfd1}.cm-about-link{background:#78866f}
+.cm-faq{background:#fffefa}.cm-faq a{color:#56634f}.cm-footer{background:#24251f}
+.cm-footer .cm-logo span{color:#c4d0ba}.cm-footer .cm-logo b{color:#fffefa}.cm-footer p{color:#d6d9d0}.cm-footer small{color:#aeb5a8}
+.cm-mobile-dock{background:rgba(36,37,31,.97)}.cm-mobile-dock a{background:#78866f}.cm-mobile-dock button{color:#30392f}
+.mcc-customer-promises>div{border-color:#e5e5dc;background:#fffefa}.mcc-customer-promises>div>svg{color:#68775f}
+.mcc-customer-promises b{color:#30392f}.mcc-customer-promises small{color:#77796f}
+.mcc-menu-search{border-color:#e2e5dc;background:#fffefa;color:#68775f}.mcc-menu-search input{color:#30392f}
+.mcc-menu-search>span{border-color:#e5e5dc;color:#77796f}
+.mcc-store-alert{background:#f5ebe5;color:#784d3d}.mcc-store-alert button{border-color:#ddc5b8;background:#fffefa;color:#784d3d}
+.mcc-footer-links a{color:#dce2d6}.mcc-footer-links a:hover{color:#c49a72}
+.cm-checkout input:focus,.cm-checkout select:focus,.cm-checkout textarea:focus{border-color:#78866f;box-shadow:0 0 0 3px rgba(120,134,111,.13)}
+.cm-checkout{border:1px solid #e5e5dc}.cm-drawer{border-left:1px solid #e5e5dc}
+@media(max-width:680px){.cm-hero{background:linear-gradient(160deg,#f7f5ef,#fbfaf6)}.cm-hero h1{font-size:clamp(46px,11vw,68px);letter-spacing:-1.8px}.cm-hero-art{border-radius:24px}.cm-logo b{font-size:21px}}
