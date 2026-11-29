@@ -1,1 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Mellow and Co. app icon"><rect width="512" height="512" rx="116" fill="#F7F5EF"/><circle cx="256" cy="256" r="188" fill="none" stroke="#D9DFD1" stroke-width="3"/><circle cx="256" cy="256" r="164" fill="#56634F"/><path d="M139 344V168h43l74 93 74-93h43v176h-48V242l-69 84-69-84v102z" fill="#F7F5EF"/><path d="M192 379h128" stroke="#C49A72" stroke-width="8" stroke-linecap="round"/><circle cx="256" cy="128" r="7" fill="#C49A72"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Mellow and Co. app icon">
+  <rect width="512" height="512" rx="116" fill="#FFF3DF"/>
+  <path d="M56 125 115 54l47 53-39 78z" fill="#E54765"/>
+  <circle cx="256" cy="256" r="190" fill="#3B1B38"/>
+  <circle cx="256" cy="256" r="168" fill="none" stroke="#FFDC78" stroke-width="8"/>
+  <path d="M125 354V158h45l86 105 86-105h45v196h-52V238l-79 94-79-94v116z" fill="#FFF3DF"/>
+  <path d="M190 390h132" stroke="#E54765" stroke-width="12" stroke-linecap="round"/>
+  <path d="m389 81 13 28 31 3-24 20 7 30-27-16-27 16 7-30-24-20 31-3z" fill="#FFDC78" stroke="#3B1B38" stroke-width="6" stroke-linejoin="round"/>
+</svg>
