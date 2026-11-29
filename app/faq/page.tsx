@@ -3,26 +3,19 @@ import Link from "next/link";
 import { ArrowLeft, ArrowRight, HelpCircle } from "lucide-react";
 
 export const metadata: Metadata = {
-  title: "Dessert Ordering Help",
-  description: "Answers about Miss Tiramisu, 120ml cups, Sylhet delivery, ordering and customer support.",
-  openGraph: {
-    title: "Help & FAQs | Miss Can Cake",
-    description: "Helpful answers about ordering desserts in Sylhet.",
-    siteName: "Miss Can Cake",
-    locale: "en_BD",
-    type: "website",
-  },
+  title: "Frequently asked questions",
+  description: "Helpful answers about the Miss Can Cake menu, ordering, delivery and customer support in Sylhet.",
 };
 
 const faqs = [
-  { category: "The dessert", question: "What is Miss Tiramisu?", answer: "Miss Tiramisu is our first chilled dessert, made with four small Dry Cake pieces, coffee cream and cocoa." },
-  { category: "Cup size", question: "How much is in one cup?", answer: "Each 120ml cup contains four small Dry Cake pieces. The product card shows the price for one cup." },
-  { category: "Ordering", question: "How do I place an order?", answer: "Choose Miss Tiramisu, tap Add to Cup or Buy Now, then enter your name, mobile number, full address and an active delivery area. Review the total before placing the order." },
-  { category: "Storage", question: "How should I store my dessert?", answer: "Keep Miss Tiramisu refrigerated and enjoy chilled. Do not leave it at room temperature for extended periods." },
-  { category: "Payment", question: "Which payment method is available?", answer: "Cash on Delivery is available. Pay the confirmed order total when your delivery arrives." },
-  { category: "Delivery", question: "Where does Miss Can Cake deliver?", answer: "We currently deliver only in selected areas of Sylhet City. Active service areas and delivery charges are shown on the website and at checkout." },
-  { category: "Customer support", question: "How can I contact Miss Can Cake?", answer: "Message our team on WhatsApp at +8801969419302. Include your order number and a short description of the issue.", link: "https://wa.me/8801969419302", linkLabel: "Chat with Miss Can Cake" }
-];;
+  { category: "The menu", question: "What can I order from Miss Can Cake?", answer: "Our current menu features Black Coffee Bottle, Cappuccino Bottle, Matcha Latte Bottle and Miss Tiramisu. Availability and current prices are shown on the homepage." },
+  { category: "Product details", question: "Where can I find serving size and ingredient details?", answer: "We only publish product details that have been confirmed by our team. If a detail is not shown on the product page, please contact us on WhatsApp before ordering." },
+  { category: "Ordering", question: "How do I place an order?", answer: "Choose a product, add it to your bag or select Order Now, enter your contact and delivery details, then review the subtotal, delivery charge and total before placing your order." },
+  { category: "Payment", question: "How can I pay?", answer: "Cash on Delivery is currently available. Pay the confirmed order total when your order arrives. We do not ask customers to send advance payments to personal wallet numbers." },
+  { category: "Delivery", question: "Where do you deliver?", answer: "We currently deliver to selected areas of Sylhet City. Active areas and their delivery charges are displayed on the website and at checkout." },
+  { category: "Order updates", question: "How can I track my order?", answer: "Use the order number from your confirmation and the same mobile number used at checkout on our Track Order page.", link: "/track-order", linkLabel: "Track an order" },
+  { category: "Customer support", question: "How can I contact the team?", answer: "Message us on WhatsApp at +8801410025287. For an existing order, include your order number so we can help faster.", link: "https://wa.me/8801410025287", linkLabel: "Chat on WhatsApp" }
+];
 
 export default function FaqPage() {
   return (
@@ -35,7 +28,7 @@ export default function FaqPage() {
         <div className="faq-mark"><HelpCircle size={22} /></div>
         <p className="eyebrow">MISS CAN CAKE · CUSTOMER CARE</p>
         <h1>Good to know.<br /><em>Before the first bite.</em></h1>
-        <p>Clear answers about our dessert menu, 120ml cups, Sylhet delivery and order care.</p>
+        <p>Clear answers about our menu, ordering, Sylhet delivery and order care.</p>
       </section>
       <section className="faq-list" aria-label="Frequently asked questions">
         {faqs.map((item, index) => (
@@ -48,16 +41,16 @@ export default function FaqPage() {
             <div className="faq-answer">
               <p>{item.answer}</p>
               {"link" in item && item.link && (
-                <Link href={item.link}>{item.linkLabel} <ArrowRight size={14} /></Link>
+                item.link.startsWith("http") ? <a href={item.link} target="_blank" rel="noreferrer">{item.linkLabel} <ArrowRight size={14} /></a> : <Link href={item.link}>{item.linkLabel} <ArrowRight size={14} /></Link>
               )}
             </div>
           </details>
         ))}
       </section>
       <footer className="faq-footer">
-        <p className="eyebrow">CUSTOMER SUPPORT · WHATSAPP +8801969419302</p>
+        <p className="eyebrow">CUSTOMER SUPPORT · WHATSAPP +8801410025287</p>
         <h2>A little cup.<br/><em>Big happiness.</em></h2>
-        <Link className="primary-btn" href="/">Explore Miss Tiramisu <ArrowRight size={16} /></Link>
+        <Link className="primary-btn" href="/">Explore the menu <ArrowRight size={16} /></Link>
       </footer>
     </main>
   );
