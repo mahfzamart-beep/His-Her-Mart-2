@@ -36,7 +36,7 @@ export default function AdminProductImport({ categories, onImported }: Props) {
   function downloadTemplate() {
     const csv = "name,sku,category_slug,description,price,compare_at_price,stock_quantity,image_url,is_active,is_featured";
     const url = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8" }));
-    const a = document.createElement("a"); a.href = url; a.download = "cloud-momos-menu-template.csv"; a.click(); URL.revokeObjectURL(url);
+    const a = document.createElement("a"); a.href = url; a.download = "miss-can-cake-dessert-menu-template.csv"; a.click(); URL.revokeObjectURL(url);
   }
 
   async function importFile(file: File) {
@@ -95,9 +95,9 @@ export default function AdminProductImport({ categories, onImported }: Props) {
   }
 
   return <div className="admin-product-import">
-    <button type="button" onClick={downloadTemplate}>Download momo menu CSV template</button>
-    <label>Import momo menu CSV<input type="file" accept=".csv,text/csv" disabled={busy} onChange={e => { const file = e.target.files?.[0]; if (file) void importFile(file); e.currentTarget.value = ""; }} /></label>
-    <small>Up to 500 products per file. Add one verified product per row. Use an existing category name or slug; Use an existing menu category name or slug. Stock is entered in boxes; each box contains 6 pieces. Duplicate SKUs are rejected by the database.</small>
+    <button type="button" onClick={downloadTemplate}>Download dessert menu CSV template</button>
+    <label>Import dessert menu CSV<input type="file" accept=".csv,text/csv" disabled={busy} onChange={e => { const file = e.target.files?.[0]; if (file) void importFile(file); e.currentTarget.value = ""; }} /></label>
+    <small>Up to 500 products per file. Add one verified product per row. Use an existing dessert category name or slug. Stock is entered as individual dessert cups. Duplicate SKUs are rejected by the database.</small>
     {busy && <small>Importing products…</small>}
     {report && <div className="admin-import-report" role="status">{report}</div>}
   </div>;
