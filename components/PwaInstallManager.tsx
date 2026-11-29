@@ -33,7 +33,7 @@ export default function PwaInstallManager() {
       navigator.serviceWorker.register("/sw.js", { updateViaCache: "none" })
         .then((registration) => registration.update().catch(() => undefined))
         .catch((error) => {
-          console.warn("Miss Can Cake app worker registration failed:", error);
+          console.warn("Mellow & Co. app worker registration failed:", error);
         });
     }
     return () => {
