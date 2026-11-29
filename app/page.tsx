@@ -39,6 +39,7 @@ export default function Home(){
  const [busy,setBusy]=useState(false);
  const [error,setError]=useState("");
  const [success,setSuccess]=useState("");
+ const [whatsappUrl,setWhatsappUrl]=useState("");
  const [adArea,setAdArea]=useState("");
 
  useEffect(()=>{let cancelled=false;
@@ -120,8 +121,32 @@ export default function Home(){
   if(fnError||data?.error){setError(data?.error||fnError?.message||"Order could not be placed.");return}
   const order=data?.order;
   if(!order?.order_number){setError("Order confirmation could not be verified. Please contact Miss Can Cake before trying again.");return}
+  const itemLines=lines.map(l=>"• "+l.product.name+" × "+l.quantity+" = "+money(l.product.price*l.quantity)).join("\\n");
+  const orderMessage=[
+   "NEW ORDER — MISS CAN CAKE",
+   "Order No: "+order.order_number,
+   "",
+   "CUSTOMER DETAILS",
+   "Name: "+customerName,
+   "Phone: "+phone,
+   "Email: "+(email||"Not provided"),
+   "Delivery area: "+chosenArea.name,
+   "Full address: "+address,
+   "",
+   "ORDER ITEMS",
+   itemLines,
+   "",
+   "Subtotal: "+money(subtotal),
+   "Delivery: "+money(chosenArea.delivery_charge),
+   "TOTAL: "+money(order.total),
+   "",
+   "Customer placed this order through the Miss Can Cake website."
+  ].join("\\n");
+  const waUrl="https://wa.me/8801410025287?text="+encodeURIComponent(orderMessage);
+  setWhatsappUrl(waUrl);
   setSuccess("Your order "+order.order_number+" has been received. Total: "+money(order.total));
   if(buyNowProductId===null)setCart({});setCheckout(false);setCartOpen(false);setBuyNowProductId(null);setBuyNowQuantity(1);
+  window.location.assign(waUrl);
  };
  return <main className="cm">
   <div className="cm-top" aria-label="200ml bottled coffee and matcha, Tiramisu dessert, Sylhet delivery"><span className="cm-top-label">SMALL BATCH · HANDCRAFTED WITH CARE · SYLHET DELIVERY</span></div>
@@ -146,7 +171,7 @@ export default function Home(){
   <div className="cm-mobile-dock"><a href="#collections">Explore Menu <ArrowRight size={16}/></a><button onClick={()=>setCartOpen(true)}><DessertCupIcon size={19}/> Your Order <b>{count}</b></button></div>
   <footer className="cm-footer"><a className="cm-logo" href="#"><span>Miss</span><b>Can Cake</b></a><p>A little cup of joy. ☕</p><small>© {new Date().getFullYear()} Miss Can Cake. Made with love in Sylhet.</small></footer>
   {cartOpen&&<div className="cm-overlay" onClick={()=>setCartOpen(false)}><aside className="cm-drawer" onClick={e=>e.stopPropagation()}><div className="cm-drawer-head"><h2>Your Order ({count})</h2><button onClick={()=>setCartOpen(false)}><X/></button></div>{!lines.length?<p className="cm-empty">Your order is waiting for something sweet.</p>:<>{lines.map(l=><div className="cm-line" key={l.product.id}><div><b>{l.product.name}</b><small>{l.quantity} cup · {money(l.product.price*l.quantity)}</small></div><div className="cm-qty"><button onClick={()=>update(l.product.id,-1)}><Minus/></button>{l.quantity}<button onClick={()=>update(l.product.id,1)}><Plus/></button></div></div>)}<div className="cm-total"><span>Subtotal</span><b>{money(subtotal)}</b></div><button className="cm-btn cm-wide" onClick={()=>{setCartOpen(false);setCheckout(true)}}>Checkout <ArrowRight/></button></>}</aside></div>}
-  {checkout&&<div className="cm-overlay"><form className="cm-checkout" onSubmit={placeOrder}><div className="cm-drawer-head"><h2>Delivery Details</h2><button type="button" onClick={()=>{setCheckout(false);setBuyNowProductId(null);setBuyNowQuantity(1)}}><X/></button></div><p>We currently deliver only in selected Sylhet areas.</p><label>Full name<input required value={customerName} onChange={e=>setCustomerName(e.target.value)}/></label><label>Phone number<input required value={phone} onChange={e=>setPhone(e.target.value)} placeholder="01XXXXXXXXX"/></label><label>Email (optional)<input type="email" value={email} onChange={e=>setEmail(e.target.value)}/></label><label>Delivery area<select required value={areaId} onChange={e=>setAreaId(e.target.value)}><option value="">Choose an active area</option>{areas.map(a=><option key={a.id} value={a.id}>{a.name} — {money(a.delivery_charge)}</option>)}</select></label><label>Full address<textarea required minLength={5} value={address} onChange={e=>setAddress(e.target.value)}/></label><div className="cm-total"><span>Subtotal</span><b>{money(subtotal)}</b></div><div className="cm-total"><span>Delivery</span><b>{chosenArea?money(chosenArea.delivery_charge):"Select area"}</b></div><div className="cm-total"><span>Total</span><b>{money(total)}</b></div><div className="cm-checkout-note"><b>At delivery</b><span>Please check your dessert cups while the delivery person is present. If anything is missing, incorrect or damaged, contact our team with your order number.</span><a href="https://wa.me/8801969419302" target="_blank" rel="noreferrer">WhatsApp customer support</a></div>{error&&<p className="cm-error">{error}</p>}<button className="cm-btn cm-wide" disabled={busy||!chosenArea}>{busy?"Placing order…":"Place Order · "+money(total)}</button></form></div>}
-  {success&&<div className="cm-overlay"><div className="cm-checkout"><div className="cm-drawer-head"><h2>Order Received!</h2><button onClick={()=>setSuccess("")}><X/></button></div><p>{success}</p><button className="cm-btn cm-wide" onClick={()=>setSuccess("")}>Continue Shopping</button></div></div>}
+  {checkout&&<div className="cm-overlay"><form className="cm-checkout" onSubmit={placeOrder}><div className="cm-drawer-head"><h2>Delivery Details</h2><button type="button" onClick={()=>{setCheckout(false);setBuyNowProductId(null);setBuyNowQuantity(1)}}><X/></button></div><p>We currently deliver only in selected Sylhet areas.</p><label>Full name<input required value={customerName} onChange={e=>setCustomerName(e.target.value)}/></label><label>Phone number<input required value={phone} onChange={e=>setPhone(e.target.value)} placeholder="01XXXXXXXXX"/></label><label>Email (optional)<input type="email" value={email} onChange={e=>setEmail(e.target.value)}/></label><label>Delivery area<select required value={areaId} onChange={e=>setAreaId(e.target.value)}><option value="">Choose an active area</option>{areas.map(a=><option key={a.id} value={a.id}>{a.name} — {money(a.delivery_charge)}</option>)}</select></label><label>Full address<textarea required minLength={5} value={address} onChange={e=>setAddress(e.target.value)}/></label><div className="cm-total"><span>Subtotal</span><b>{money(subtotal)}</b></div><div className="cm-total"><span>Delivery</span><b>{chosenArea?money(chosenArea.delivery_charge):"Select area"}</b></div><div className="cm-total"><span>Total</span><b>{money(total)}</b></div><div className="cm-checkout-note"><b>At delivery</b><span>Please check your dessert cups while the delivery person is present. If anything is missing, incorrect or damaged, contact our team with your order number.</span><a href="https://wa.me/8801410025287" target="_blank" rel="noreferrer">WhatsApp customer support</a></div>{error&&<p className="cm-error">{error}</p>}<button className="cm-btn cm-wide" disabled={busy||!chosenArea}>{busy?"Placing order…":"Place Order · "+money(total)}</button></form></div>}
+  {success&&<div className="cm-overlay"><div className="cm-checkout"><div className="cm-drawer-head"><h2>Order Received!</h2><button onClick={()=>setSuccess("")}><X/></button></div><p>{success}</p><button className="cm-btn cm-wide" onClick={()=>setSuccess("")}>Continue Shopping</button><a className="cm-btn cm-wide" href={whatsappUrl||"https://wa.me/8801410025287"} target="_blank" rel="noreferrer">Send order to WhatsApp</a></div></div>}
  </main>
 }
