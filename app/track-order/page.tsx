@@ -36,11 +36,11 @@ export default function TrackOrderPage() {
   return <main className="tracking-shell">
     <header className="tracking-top">
       <Link href="/" className="tracking-back"><ArrowLeft size={16} /> Back to menu</Link>
-      <Link href="/" className="tracking-brand">Cloud<span>Momos</span><small>MADE WITH LOVE IN SYLHET</small></Link>
+      <Link href="/" className="tracking-brand">Miss<span>Can Cake</span><small>MADE WITH LOVE IN SYLHET</small></Link>
     </header>
     <section className="tracking-card">
       <div className="tracking-icon"><PackageSearch size={25} /></div>
-      <p className="eyebrow">CLOUD MOMOS · ORDER SUPPORT</p>
+      <p className="eyebrow">MISS CAN CAKE · ORDER SUPPORT</p>
       <h1>Track your <em>order.</em></h1>
       <p className="tracking-intro">Enter the order number from your confirmation and the mobile number used at checkout.</p>
       <form onSubmit={submit} className="tracking-form">
@@ -59,6 +59,6 @@ export default function TrackOrderPage() {
         <p className="tracking-privacy">For your privacy, this page does not show your delivery address or email address.</p>
       </section>}
     </section>
-    <footer className="tracking-footer">Need help? <a href="https://wa.me/8801969419302" target="_blank" rel="noreferrer">WhatsApp +8801969419302</a></footer>
+    <footer className="tracking-footer">Need help? <a href="https://wa.me/8801410025287" target="_blank" rel="noreferrer">WhatsApp +8801410025287</a></footer>
   </main>;
 }
