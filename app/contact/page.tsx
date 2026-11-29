@@ -4,11 +4,11 @@ import { ArrowLeft, ArrowRight, MessageCircle, PackageSearch, HelpCircle, Clock3
 
 export const metadata: Metadata = {
   title: "Contact customer support",
-  description: "Contact Miss Can Cake customer support for product, delivery and order questions in Bangladesh.",
+  description: "Contact Mellow & Co. customer support for product, delivery and order questions in Bangladesh.",
   openGraph: {
-    title: "Contact customer support | Miss Can Cake",
-    description: "We're one message away. Contact Miss Can Cake for dessert orders, delivery and food-pack support.",
-    siteName: "Miss Can Cake",
+    title: "Contact customer support | Mellow & Co.",
+    description: "We're one message away. Contact Mellow & Co. for dessert orders, delivery and food-pack support.",
+    siteName: "Mellow & Co.",
     locale: "en_BD",
     type: "website",
   },
