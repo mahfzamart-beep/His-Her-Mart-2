@@ -7,8 +7,8 @@ export const viewport: Viewport={width:"device-width",initialScale:1,themeColor:
 export const metadata: Metadata={
  title:{default:"Miss Can Cake | A Little Cup of Joy.",template:"%s | Miss Can Cake"},
  applicationName:"Miss Can Cake",
- description:"Miss Tiramisu: a small-batch 120ml chilled coffee dessert with four small Dry Cake pieces, made with care in Sylhet.",
- openGraph:{title:"Miss Can Cake",description:"A little cup of joy. Small-batch chilled desserts in Sylhet.",siteName:"Miss Can Cake",locale:"en_BD",type:"website"},
+ description:"Discover Black Coffee Bottle, Cappuccino Bottle, Matcha Latte Bottle and Miss Tiramisu, made with care in Sylhet.",
+ openGraph:{title:"Miss Can Cake",description:"Bottled coffee, matcha latte and Miss Tiramisu, made with care in Sylhet.",siteName:"Miss Can Cake",locale:"en_BD",type:"website"},
  icons:{icon:"/miss-can-cake-app-icon.svg"},robots:{index:true,follow:true}
 };
 export default function RootLayout({children}:{children:React.ReactNode}){return <html lang="en"><body><PwaInstallManager/>{children}</body></html>}
