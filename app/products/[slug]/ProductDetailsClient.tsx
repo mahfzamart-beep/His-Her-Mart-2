@@ -86,7 +86,7 @@ export default function ProductDetailsPage({slug}:{slug:string}) {
   <header className="detail-top"><Link href="/" className="detail-back"><ArrowLeft size={16}/> Back to menu</Link><div className="detail-top-actions"><button type="button" className="detail-share" onClick={shareProduct}><Share2 size={16}/> Share</button></div></header>
   <div className="detail-grid">
    <div className="detail-gallery"><div className="detail-image">
-    {selectedImage?<><img src={selectedImage} alt={product.name}/><button type="button" className="detail-zoom-trigger" onClick={()=>setImageZoomOpen(true)} aria-label={"Zoom "+product.name+" photo"}><ZoomIn size={18}/></button></>:<div className="mcc-detail-fallback" aria-label={product.name}><span>{icon}</span><b>MELLOW & CO.</b></div>}
+    {selectedImage?<><img className="mcc-detail-product-image" src={selectedImage} alt={product.name}/><button type="button" className="detail-zoom-trigger" onClick={()=>setImageZoomOpen(true)} aria-label={"Zoom "+product.name+" photo"}><ZoomIn size={18}/></button></>:<div className="mcc-detail-fallback" aria-label={product.name}><span>{icon}</span><b>MELLOW & CO.</b></div>}
    </div>
    {gallery.length>1&&<div className="detail-thumbnails" aria-label="More product photos">{gallery.map((url,index)=><button type="button" key={url} className={selectedImage===url?"detail-thumb active":"detail-thumb"} onClick={()=>setSelectedImage(url)} aria-label={"Show product photo "+(index+1)}><img src={url} alt={product.name+" view "+(index+1)}/></button>)}</div>}</div>
    <section className="detail-copy">

@@ -1043,3 +1043,28 @@ body{background:#f6f1e7;color:#2e332e}
  .mcc-products-section#cakes .cm-grid{max-width:430px}
  .mcc-product-card .cm-food-photo{height:225px}
 }
+
+
+/* FINAL PRODUCT IMAGE PLACEMENT FIX — keep the whole product visible */
+.mcc-products-section .mcc-product-card .cm-food-photo{
+  position:relative;display:grid;place-items:center;width:100%;height:auto !important;
+  min-height:0;aspect-ratio:4 / 4.35;overflow:hidden;isolation:isolate;padding:0;
+  background:linear-gradient(145deg,#f8f3e9 0%,#eee8dc 100%);
+}
+.mcc-products-section .mcc-product-card .cm-food-photo img{
+  position:relative;inset:auto;z-index:1;display:block;width:100%;height:100%;
+  min-width:0;min-height:0;max-width:100%;max-height:100%;
+  object-fit:contain !important;object-position:50% 50% !important;
+  padding:16px 20px;box-sizing:border-box;transform:none;
+}
+.mcc-products-section .mcc-product-card:hover .cm-food-photo img{transform:scale(1.025)}
+.mcc-products-section .mcc-product-card .cm-food-photo:before{
+  z-index:0;width:min(58%,190px);height:auto;aspect-ratio:1;
+  border-color:rgba(59,27,56,.10);
+  box-shadow:0 0 0 16px rgba(255,255,255,.18),0 0 0 32px rgba(255,255,255,.10);
+}
+.mcc-products-section .mcc-product-card .cm-food-photo small{z-index:2}
+@media(max-width:680px){
+ .mcc-products-section .mcc-product-card .cm-food-photo{height:auto !important;aspect-ratio:4 / 4.1;min-height:0}
+ .mcc-products-section .mcc-product-card .cm-food-photo img{padding:12px 14px;object-fit:contain !important}
+}
