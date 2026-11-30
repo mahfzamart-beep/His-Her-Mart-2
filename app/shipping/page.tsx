@@ -3,21 +3,21 @@ import Link from "next/link";
 import { ArrowLeft, ArrowRight, Truck } from "lucide-react";
 
 export const metadata: Metadata = {
- title: "Delivery Information",
- description: "Mellow & Co. delivery areas, local delivery charges and order information for Sylhet City.",
- openGraph: { title: "Delivery Information | Mellow & Co.", description: "Local delivery, charges and order updates from Mellow & Co.", siteName: "Mellow & Co.", locale: "en_BD", type: "website" }
+ title: "ডেলিভারির তথ্য",
+ description: "সিলেট শহরে মেলো অ্যান্ড কো.-এর ডেলিভারি এলাকা, চার্জ ও অর্ডারের তথ্য।",
+ openGraph: { title: "ডেলিভারির তথ্য | Mellow & Co.", description: "Local delivery, charges and order updates from Mellow & Co.", siteName: "Mellow & Co.", locale: "en_BD", type: "website" }
 };
 
 export default function ShippingPage() {
  return <main className="policy-shell">
-  <header className="policy-top"><Link href="/" className="tracking-back"><ArrowLeft size={16}/> Back to menu</Link><Link href="/" className="tracking-brand">Mellow<span>& Co.</span><small>COFFEE · MATCHA · DESSERTS</small></Link></header>
+  <header className="policy-top"><Link href="/" className="tracking-back"><ArrowLeft size={16}/> মেনুতে ফিরুন</Link><Link href="/" className="tracking-brand">Mellow<span>& Co.</span><small>কফি · ম্যাচা · ডেজার্ট</small></Link></header>
   <article className="policy-card">
-   <div className="tracking-icon"><Truck size={24}/></div><p className="eyebrow">LOCAL DELIVERY · SYLHET CITY</p><h1>Delivery, <em>made simple.</em></h1><p className="policy-lead">Coffee, matcha and desserts delivered to selected areas of Sylhet City.</p>
-   <section className="policy-section"><h2>Where we deliver</h2><p>We currently serve only the delivery areas enabled on the Mellow & Co. website. Choose your area at checkout to confirm that delivery is available for your address.</p></section>
-   <section className="policy-section"><h2>Delivery charges</h2><p>Each active area has its own delivery charge. The selected area's exact fee is shown at checkout before you place the order.</p></section>
-   <section className="policy-section"><h2>Payment</h2><p>Cash on Delivery is currently available. Please pay the confirmed order total when your order arrives. We do not request advance payment to a personal mobile-wallet number.</p></section>
-   <section className="policy-section"><h2>Order updates</h2><p>Use the order number from your confirmation and the same mobile number used at checkout to check your order status.</p><Link className="policy-link" href="/track-order">Track your order <ArrowRight size={15}/></Link></section>
-   <p className="policy-updated">Need help? Contact Mellow & Co. on <a href="https://wa.me/8801410025287" target="_blank" rel="noreferrer">WhatsApp +8801410025287</a>.</p><Link href="/faq" className="policy-secondary">Read our FAQs</Link>
+   <div className="tracking-icon"><Truck size={24}/></div><p className="eyebrow">স্থানীয় ডেলিভারি · সিলেট শহর</p><h1>ডেলিভারি, <em>সহজভাবে।</em></h1><p className="policy-lead">সিলেট শহরের নির্বাচিত এলাকায় কফি, ম্যাচা ও ডেজার্ট পৌঁছে দিচ্ছি।</p>
+   <section className="policy-section"><h2>কোথায় ডেলিভারি দিই</h2><p>মেলো অ্যান্ড কো.-এর ওয়েবসাইটে চালু থাকা এলাকাগুলোতেই আপাতত ডেলিভারি দেওয়া হয়। আপনার ঠিকানায় ডেলিভারি সম্ভব কি না নিশ্চিত করতে চেকআউটে এলাকা নির্বাচন করুন।</p></section>
+   <section className="policy-section"><h2>ডেলিভারি চার্জ</h2><p>প্রতিটি চালু এলাকার ডেলিভারি চার্জ আলাদা। অর্ডার দেওয়ার আগে চেকআউটে নির্বাচিত এলাকার সঠিক চার্জ দেখানো হবে।</p></section>
+   <section className="policy-section"><h2>পেমেন্ট</h2><p>বর্তমানে ক্যাশ অন ডেলিভারি চালু আছে। পণ্য পৌঁছালে নিশ্চিত করা মোট মূল্য পরিশোধ করুন। ব্যক্তিগত মোবাইল ওয়ালেট নম্বরে অগ্রিম টাকা চাওয়া হয় না।</p></section>
+   <section className="policy-section"><h2>অর্ডারের আপডেট</h2><p>অর্ডারের অবস্থা দেখতে নিশ্চিতকরণ বার্তায় পাওয়া অর্ডার নম্বর ও অর্ডার দেওয়ার সময় ব্যবহৃত একই মোবাইল নম্বর দিন।</p><Link className="policy-link" href="/track-order">অর্ডার ট্র্যাক করুন <ArrowRight size={15}/></Link></section>
+   <p className="policy-updated">সাহায্য দরকার? মেলো অ্যান্ড কো.-এর সঙ্গে যোগাযোগ করুন: <a href="https://wa.me/8801410025287" target="_blank" rel="noreferrer">হোয়াটসঅ্যাপ +৮৮০১৪১০০২৫২৮৭</a>.</p><Link href="/faq" className="policy-secondary">সাধারণ জিজ্ঞাসা পড়ুন</Link>
   </article>
  </main>;
 }
