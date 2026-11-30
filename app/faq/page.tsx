@@ -3,28 +3,28 @@ import Link from "next/link";
 import { ArrowLeft, ArrowRight, HelpCircle } from "lucide-react";
 
 export const metadata: Metadata = {
- title: "FAQs",
- description: "Helpful answers about the Mellow & Co. menu, ordering, delivery and customer support in Sylhet.",
- openGraph: { title: "FAQs | Mellow & Co.", description: "Everything you need to know before your next coffee, matcha or dessert moment.", siteName: "Mellow & Co.", locale: "en_BD", type: "website" }
+ title: "সাধারণ জিজ্ঞাসা",
+ description: "মেলো অ্যান্ড কো.-এর মেনু, অর্ডার, ডেলিভারি ও গ্রাহক সহায়তা সম্পর্কে প্রয়োজনীয় তথ্য।",
+ openGraph: { title: "সাধারণ জিজ্ঞাসা | Mellow & Co.", description: "Everything you need to know before your next coffee, matcha or dessert moment.", siteName: "Mellow & Co.", locale: "en_BD", type: "website" }
 };
 
 const faqs = [
- { category: "Our menu", question: "What can I order from Mellow & Co.?", answer: "Our current menu includes Black Coffee Bottle, Cappuccino Bottle, Matcha Latte Bottle and our signature Miss Tiramisu. Availability and prices are shown on each product card." },
- { category: "Ordering", question: "How do I place an order?", answer: "Choose a product and use Add to Bag to collect a few items, or choose Order Now to go straight to checkout. Enter your contact details, select an active Sylhet delivery area and review the delivery fee and total before placing the order." },
- { category: "Your bag", question: "Can I change my order quantity?", answer: "Yes. Open Your Bag to increase or decrease quantities before checkout. Items are checked against current price and stock when the order is submitted." },
- { category: "Payment", question: "Which payment method is available?", answer: "Cash on Delivery is currently supported. Pay the confirmed order total when your order arrives. We do not ask customers to send advance payment to a personal mobile-wallet number." },
- { category: "Delivery", question: "Where does Mellow & Co. deliver?", answer: "We currently deliver in selected areas of Sylhet City. Choose an active area at checkout to see its delivery charge before placing your order." },
- { category: "Order tracking", question: "How can I check an existing order?", answer: "Open Track Order and enter the order number from your confirmation together with the same mobile number used at checkout.", link: "/track-order", linkLabel: "Track an order" },
- { category: "Customer support", question: "How can I contact the team?", answer: "Send us a WhatsApp message at +8801410025287. For an existing order, include the order number so we can identify it more quickly.", link: "https://wa.me/8801410025287", linkLabel: "Chat with Mellow & Co." }
+ { category: "আমাদের মেনু", question: "মেলো অ্যান্ড কো. থেকে কী অর্ডার করতে পারি?", answer: "আমাদের বর্তমান মেনুতে রয়েছে ব্ল্যাক কফি বোতল, ক্যাপুচিনো বোতল, ম্যাচা লাতে বোতল এবং বিশেষ মিস তিরামিসু। প্রতিটি পণ্যের কার্ডে দাম ও প্রাপ্যতা দেওয়া আছে।" },
+ { category: "অর্ডার", question: "কীভাবে অর্ডার দেব?", answer: "পণ্য বেছে নিয়ে ‘ব্যাগে যোগ করুন’ চাপুন, অথবা সরাসরি অর্ডার দিতে ‘এখনই অর্ডার করুন’ নির্বাচন করুন। যোগাযোগের তথ্য দিন, চালু ডেলিভারি এলাকা বেছে নিন এবং অর্ডার নিশ্চিত করার আগে চার্জ ও মোট মূল্য দেখে নিন।" },
+ { category: "আপনার ব্যাগ", question: "অর্ডারের পণ্যের সংখ্যা কি পরিবর্তন করা যাবে?", answer: "হ্যাঁ। চেকআউটের আগে ব্যাগ খুলে পণ্যের সংখ্যা বাড়াতে বা কমাতে পারবেন। অর্ডার জমা দেওয়ার সময় বর্তমান দাম ও মজুত যাচাই করা হয়।" },
+ { category: "পেমেন্ট", question: "কোন পদ্ধতিতে পেমেন্ট করা যাবে?", answer: "বর্তমানে ক্যাশ অন ডেলিভারি চালু আছে। পণ্য পৌঁছালে নিশ্চিত করা মোট মূল্য পরিশোধ করুন। ব্যক্তিগত মোবাইল ওয়ালেট নম্বরে অগ্রিম টাকা পাঠাতে বলা হয় না।" },
+ { category: "ডেলিভারি", question: "মেলো অ্যান্ড কো. কোথায় ডেলিভারি দেয়?", answer: "বর্তমানে সিলেট শহরের নির্বাচিত এলাকায় ডেলিভারি দেওয়া হয়। অর্ডার দেওয়ার আগে চেকআউটে চালু এলাকা নির্বাচন করলে ডেলিভারি চার্জ দেখতে পাবেন।" },
+ { category: "অর্ডার ট্র্যাকিং", question: "আগের অর্ডারের অবস্থা কীভাবে দেখব?", answer: "‘অর্ডার ট্র্যাক করুন’ পেজে গিয়ে অর্ডার নম্বর ও অর্ডার দেওয়ার সময় ব্যবহৃত একই মোবাইল নম্বর লিখুন।", link: "/track-order", linkLabel: "অর্ডার ট্র্যাক করুন" },
+ { category: "গ্রাহক সহায়তা", question: "টিমের সঙ্গে কীভাবে যোগাযোগ করব?", answer: "+8801410025287 নম্বরে হোয়াটসঅ্যাপে বার্তা পাঠান। আগের অর্ডার সম্পর্কে জানতে অর্ডার নম্বরটি উল্লেখ করুন।", link: "https://wa.me/8801410025287", linkLabel: "মেলো অ্যান্ড কো.-এর সঙ্গে কথা বলুন" }
 ];
 
 export default function FaqPage() {
  return <main className="faq-shell">
-  <header className="faq-top"><Link href="/" className="faq-back"><ArrowLeft size={16}/> Back to menu</Link><Link href="/track-order" className="faq-track">Track order <ArrowRight size={15}/></Link></header>
-  <section className="faq-intro"><div className="faq-mark"><HelpCircle size={22}/></div><p className="eyebrow">MELLOW & CO. · CUSTOMER CARE</p><h1>Good to know.<br/><em>Before your first sip.</em></h1><p>Clear answers about bottled coffee, matcha, our signature dessert, Sylhet delivery and order care.</p></section>
-  <section className="faq-list" aria-label="Frequently asked questions">
+  <header className="faq-top"><Link href="/" className="faq-back"><ArrowLeft size={16}/> মেনুতে ফিরুন</Link><Link href="/track-order" className="faq-track">অর্ডার ট্র্যাক করুন <ArrowRight size={15}/></Link></header>
+  <section className="faq-intro"><div className="faq-mark"><HelpCircle size={22}/></div><p className="eyebrow">মেলো অ্যান্ড কো. · গ্রাহক সহায়তা</p><h1>জেনে রাখুন।<br/><em>প্রথম চুমুকের আগে।</em></h1><p>বোতলজাত কফি, ম্যাচা, বিশেষ ডেজার্ট, সিলেটের ডেলিভারি ও অর্ডার সংক্রান্ত সহজ উত্তর।</p></section>
+  <section className="faq-list" aria-label="সাধারণ জিজ্ঞাসা">
    {faqs.map((item,index)=><details className="faq-item" key={item.question} open={index===0}><summary><span className="faq-number">{String(index+1).padStart(2,"0")}</span><span className="faq-question"><small>{item.category}</small><b>{item.question}</b></span><span className="faq-toggle" aria-hidden="true">+</span></summary><div className="faq-answer"><p>{item.answer}</p>{"link" in item&&item.link&&(item.link.startsWith("http")?<a href={item.link} target="_blank" rel="noreferrer">{item.linkLabel} <ArrowRight size={14}/></a>:<Link href={item.link}>{item.linkLabel} <ArrowRight size={14}/></Link>)}</div></details>)}
   </section>
-  <footer className="faq-footer"><p className="eyebrow">CUSTOMER SUPPORT · WHATSAPP +8801410025287</p><h2>A little moment.<br/><em>A lot of mellow.</em></h2><Link className="primary-btn" href="/">Explore the menu <ArrowRight size={16}/></Link></footer>
+  <footer className="faq-footer"><p className="eyebrow">গ্রাহক সহায়তা · হোয়াটসঅ্যাপ +৮৮০১৪১০০২৫২৮৭</p><h2>একটু মুহূর্ত।<br/><em>অনেকটা প্রশান্তি।</em></h2><Link className="primary-btn" href="/">মেনু দেখুন <ArrowRight size={16}/></Link></footer>
  </main>;
 }
