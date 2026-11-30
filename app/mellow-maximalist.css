@@ -594,3 +594,47 @@ body{background:var(--mellow-cream);color:var(--mellow-ink);font-family:'DM Sans
  padding:clamp(12px,3vw,28px);box-sizing:border-box
 }
 .detail-image-lightbox img{object-fit:contain !important;max-width:94vw;max-height:90vh}
+
+
+/* FINAL MELLOW PRODUCT IMAGE QA — predictable card, gallery, thumbnail and zoom framing */
+.mcc-products-section .mcc-product-card .cm-food-photo{
+  display:grid;place-items:center;position:relative;isolation:isolate;
+  width:100%;height:auto !important;min-height:0;aspect-ratio:1 / 1.08;
+  overflow:hidden;background:#f3eee4;
+}
+.mcc-products-section .mcc-product-card .cm-food-photo::after{display:none !important;content:none !important}
+.mcc-products-section .mcc-product-card .cm-food-photo img{
+  position:relative;inset:auto;z-index:2;display:block;width:100%;height:100%;
+  max-width:100%;max-height:100%;object-fit:contain !important;
+  object-position:center center !important;padding:clamp(14px,2vw,24px);
+  box-sizing:border-box;transform:none !important;transition:none !important;
+}
+.mcc-products-section .mcc-product-card:hover .cm-food-photo img{transform:none !important}
+.detail-image{
+  display:grid;place-items:center;position:relative;isolation:isolate;
+  width:100%;aspect-ratio:1 / 1;min-height:300px;max-height:650px;
+  overflow:hidden;background:#f3eee4;
+}
+.detail-image .mcc-detail-product-image{
+  display:block;width:100%;height:100%;max-width:100%;max-height:100%;
+  object-fit:contain !important;object-position:center center !important;
+  padding:clamp(16px,3vw,34px);box-sizing:border-box;
+}
+.detail-thumbnails .detail-thumb{display:grid;place-items:center;overflow:hidden;background:#f3eee4}
+.detail-thumbnails .detail-thumb img{
+  display:block;width:100%;height:100%;max-width:100%;max-height:100%;
+  object-fit:contain !important;object-position:center center !important;padding:6px;box-sizing:border-box;
+}
+.detail-image-lightbox{
+  display:flex;align-items:center;justify-content:center;padding:4vw;
+}
+.detail-image-lightbox img{
+  display:block;width:min(92vw,1200px);height:min(88vh,900px);
+  max-width:92vw;max-height:88vh;object-fit:contain !important;object-position:center center !important;
+}
+@media(max-width:680px){
+  .detail-image{aspect-ratio:1 / 1;min-height:260px;max-height:72vh}
+  .detail-image .mcc-detail-product-image{padding:14px}
+  .detail-thumbnails .detail-thumb img{padding:4px}
+  .detail-image-lightbox img{width:94vw;height:82vh;max-width:94vw;max-height:82vh}
+}
