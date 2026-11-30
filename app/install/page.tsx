@@ -4,7 +4,7 @@ import PwaInstallCard from "../../components/PwaInstallCard";
 
 export const metadata: Metadata = {
   title: "Install the App",
-  description: "Install Mellow & Co. on your phone for one-tap access to the dessert menu and order tracking.",
+  description: "Install Mellow & Co. on your phone for one-tap access to the coffee, matcha and dessert menu, delivery updates and order tracking.",
   robots: { index: false, follow: true }
 };
 
