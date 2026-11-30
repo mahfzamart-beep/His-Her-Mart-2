@@ -5,7 +5,7 @@ import { ArrowLeft, ArrowRight, Truck } from "lucide-react";
 export const metadata: Metadata = {
  title: "ডেলিভারির তথ্য",
  description: "সিলেট শহরে মেলো অ্যান্ড কো.-এর ডেলিভারি এলাকা, চার্জ ও অর্ডারের তথ্য।",
- openGraph: { title: "ডেলিভারির তথ্য | Mellow & Co.", description: "Local delivery, charges and order updates from Mellow & Co.", siteName: "Mellow & Co.", locale: "en_BD", type: "website" }
+ openGraph: { title: "ডেলিভারির তথ্য | Mellow & Co.", description: "Local delivery, charges and order updates from Mellow & Co.", siteName: "Mellow & Co.", locale: "bn_BD", type: "website" }
 };
 
 export default function ShippingPage() {
