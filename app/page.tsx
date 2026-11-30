@@ -61,7 +61,7 @@ export default function Home(){
     if(cancelled)return;
     if(p.error)setError("মেনুর তথ্য আসতে একটু সময় লাগছে। পেজটি রিফ্রেশ করে আবার চেষ্টা করুন।");
     const loadedProducts=((p.data||[]) as any[]).map((x:any)=>({...x,category:Array.isArray(x.categories)?x.categories[0]:x.categories}));
-    const allowedNames = new Set(["Black Coffee Bottle","Cappuccino Bottle","Matcha Latte Bottle","Miss Tiramisu"]);
+    const allowedNames = new Set(["Black Coffee Bottle","Cappuccino Bottle"]);
     const catalog:Product[] = loadedProducts.filter((product:Product)=>allowedNames.has(product.name));
     setProducts(catalog);
     setAreas(a.data||[]);
