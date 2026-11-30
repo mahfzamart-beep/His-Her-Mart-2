@@ -811,3 +811,115 @@ body{background:var(--mellow-cream);color:var(--mellow-ink);font-family:'DM Sans
 @media(prefers-reduced-motion:reduce){
   .cm-top:before,.cm-top:after{animation:none}
 }
+
+
+/* BRUTALIST REDESIGN — MELLOW & CO. */
+:root{--mellow-plum:#111;--mellow-cherry:#ff3b30;--mellow-butter:#dfff00;--mellow-pistachio:#a8c900;--mellow-lilac:#777;--mellow-cream:#f1eee5;--mellow-ink:#080808}
+html,body{background:#111!important;color:#f1eee5}
+.cm{background:#151515!important;color:#f1eee5;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px)!important;background-size:28px 28px!important}
+.cm-top{background:#dfff00!important;color:#080808!important;border-bottom:4px solid #080808}
+.cm-top:before,.cm-top:after{color:#080808!important}
+.cm-header{min-height:82px;background:#111!important;color:#f1eee5!important;border-bottom:4px solid #dfff00!important;box-shadow:none!important}
+.cm-logo,.cm-logo b,.cm-header nav a{color:#f1eee5!important}.cm-logo span{color:#dfff00!important}
+.cm-header nav a{font-weight:900;text-transform:uppercase;letter-spacing:.8px}
+.cm-icon{border:3px solid #dfff00!important;border-radius:0!important;background:#ff3b30!important;color:#fff!important;box-shadow:4px 4px 0 #dfff00!important;transform:none!important}
+.cm-hero{min-height:650px;background:#dfff00!important;color:#080808!important;border-bottom:6px solid #080808;grid-template-columns:1fr 1fr;padding:clamp(48px,7vw,100px) clamp(20px,7vw,105px)}
+.cm-hero:before{color:#080808!important;opacity:.14}
+.cm-hero-copy,.cm-hero-copy>p,.cm-hero h1,.cm-hero h1 em{color:#080808!important}
+.cm-kicker{border:3px solid #080808!important;border-radius:0!important;background:#ff3b30!important;color:#fff!important;box-shadow:4px 4px 0 #080808!important}
+.cm-hero h1{font-family:'Space Grotesk',sans-serif!important;font-weight:900!important;text-transform:uppercase;letter-spacing:-.075em!important;line-height:.82!important;text-shadow:5px 5px 0 rgba(8,8,8,.12)}
+.cm-hero h1 em{font-family:'Space Grotesk',sans-serif!important;font-style:normal!important;text-decoration:underline;text-decoration-thickness:7px;text-underline-offset:7px}
+.cm-hero-copy>p{font-weight:700!important;color:#222!important}
+.cm-hero-art{border:6px solid #080808!important;border-radius:0!important;box-shadow:12px 12px 0 #ff3b30!important;transform:none!important}
+.cm-hero-art img{filter:grayscale(.08) contrast(1.08)!important}
+.mcc-hero-image:before{border:4px solid #080808!important;border-radius:0!important;background:#ff3b30!important;box-shadow:5px 5px 0 #080808!important}
+.mcc-hero-image:after{border:3px solid #080808!important;border-radius:0!important;background:#f1eee5!important;color:#080808!important;box-shadow:5px 5px 0 #080808!important}
+.cm-btn,.cm-hero-secondary{border:3px solid #080808!important;border-radius:0!important;background:#080808!important;color:#dfff00!important;box-shadow:5px 5px 0 #ff3b30!important;font-weight:900!important;text-transform:uppercase;letter-spacing:.7px}
+.cm-hero-secondary{background:#f1eee5!important;color:#080808!important}
+.cm-btn:hover,.cm-hero-secondary:hover{transform:translate(3px,3px)!important;box-shadow:2px 2px 0 #ff3b30!important}
+.mcc-note{border:2px solid #080808!important;border-radius:0!important;background:#f1eee5!important;color:#080808!important}
+.cm-trust-strip{background:#111!important;color:#f1eee5!important;border-block:4px solid #dfff00!important}
+.cm-trust-strip b,.cm-trust-strip small{color:#f1eee5!important}
+.cm-trust-strip>div>span{border:2px solid #dfff00!important;border-radius:0!important;background:#ff3b30!important;color:#fff!important}
+.cm-menu{background:#151515!important;color:#f1eee5!important}
+.cm-section-title>span{border:2px solid #dfff00!important;border-radius:0!important;background:#dfff00!important;color:#080808!important}
+.cm-section-title h2,.cm-section-title p{color:#f1eee5!important}
+.cm-section-title h2{font-family:'Space Grotesk',sans-serif!important;font-weight:900!important;text-transform:uppercase;letter-spacing:-.065em!important}
+.cm-section-title h2 em{color:#dfff00!important}
+.mcc-customer-promises>div{border:3px solid #dfff00!important;border-radius:0!important;background:#222!important;color:#f1eee5!important;box-shadow:5px 5px 0 #dfff00!important}
+.mcc-customer-promises b,.mcc-customer-promises small{color:#f1eee5!important}
+.mcc-menu-search{border:3px solid #dfff00!important;border-radius:0!important;background:#222!important;box-shadow:6px 6px 0 #dfff00!important}.mcc-menu-search input{color:#f1eee5!important}
+.mcc-collection-grid{gap:17px}
+.mcc-collection,.mcc-collection:nth-child(2),.mcc-collection:nth-child(3){min-height:310px;border:4px solid #080808!important;border-radius:0!important;box-shadow:8px 8px 0 #dfff00!important;transform:none!important}
+.mcc-collection:nth-child(1){background:#ff3b30!important;color:#fff!important}.mcc-collection:nth-child(2){background:#dfff00!important;color:#080808!important}.mcc-collection:nth-child(3){background:#f1eee5!important;color:#080808!important}
+.mcc-collection:after{background:linear-gradient(0deg,rgba(0,0,0,.75),transparent 65%)!important}
+.mcc-collection>div{border:2px solid currentColor!important;border-radius:0!important;background:rgba(8,8,8,.82)!important;backdrop-filter:none!important}
+.mcc-collection h3{font-family:'Space Grotesk',sans-serif!important;font-weight:900!important;text-transform:uppercase;letter-spacing:-1.5px}
+.mcc-products-section{border:4px solid #080808!important;border-radius:0!important;box-shadow:9px 9px 0 #dfff00!important;margin-bottom:58px!important}
+#cakes{background:#ff3b30!important}#coffee{background:#dfff00!important}#matcha{background:#f1eee5!important}
+.mcc-products-section .cm-section-title h2,.mcc-products-section .cm-section-title p{color:#080808!important}
+.mcc-products-section .cm-section-title h2 em{color:#fff!important}
+.mcc-products-section:before{color:rgba(8,8,8,.12)!important}
+.mcc-feature-image{border:5px solid #080808!important;border-radius:0!important;box-shadow:7px 7px 0 #080808!important}
+.mcc-feature-image span{border:3px solid #080808!important;border-radius:0!important;background:#dfff00!important;color:#080808!important;box-shadow:4px 4px 0 #080808!important}
+.cm-card,.cm-card:nth-child(even){border:4px solid #080808!important;border-radius:0!important;background:#f1eee5!important;box-shadow:7px 7px 0 #080808!important;transform:none!important}
+.cm-card:hover{transform:translate(3px,3px)!important;box-shadow:3px 3px 0 #080808!important}
+.cm-food-photo{border-bottom:4px solid #080808!important;border-radius:0!important;background:#dfff00!important}
+.cm-food-photo img{object-fit:contain!important;padding:12px!important;transform:none!important}.cm-card:hover .cm-food-photo img{transform:none!important}
+.cm-food-photo small{border:2px solid #080808!important;border-radius:0!important;background:#ff3b30!important;color:#fff!important;box-shadow:3px 3px 0 #080808!important;text-transform:uppercase}
+.cm-card h3{color:#080808!important;font-family:'Space Grotesk',sans-serif!important;font-weight:900!important;text-transform:uppercase;letter-spacing:-.5px}
+.cm-card p{color:#343434!important}.cm-card-foot{border-top:2px solid #080808!important}.cm-card-foot b{color:#ff3b30!important;font-weight:900!important}.cm-card-foot span,.cm-stock-note{color:#333!important}
+.cm-card-actions button,.cm-card-actions .cm-buy-button{border:3px solid #080808!important;border-radius:0!important;background:#080808!important;color:#dfff00!important;box-shadow:4px 4px 0 #080808!important;text-transform:uppercase;font-weight:900!important}
+.cm-card-actions .cm-buy-button{background:#ff3b30!important;color:#fff!important}
+.cm-card-actions button:hover:not(:disabled){background:#dfff00!important;color:#080808!important;transform:translate(2px,2px)!important;box-shadow:2px 2px 0 #080808!important}
+.cm-ads{background:#dfff00!important;border-block:5px solid #080808!important}
+.cm-ads .cm-section-title h2,.cm-ads .cm-section-title p,.cm-ads .cm-section-title h2 em{color:#080808!important}
+.cm-service-areas,.cm-ad-card{border:4px solid #080808!important;border-radius:0!important;background:#f1eee5!important;box-shadow:7px 7px 0 #080808!important}
+.cm-service-head span,.cm-service-head b,.cm-ad-card b{color:#080808!important}
+.cm-area-chips button{border:2px solid #080808!important;border-radius:0!important;background:#fff!important;color:#080808!important;box-shadow:3px 3px 0 #080808!important}
+.cm-area-chips button.active,.cm-area-chips button:hover{background:#ff3b30!important;color:#fff!important}
+.cm-ad-card .cm-ad-cta{border:3px solid #080808!important;border-radius:0!important;background:#080808!important;color:#dfff00!important;box-shadow:4px 4px 0 #080808!important}
+.cm-about{border:5px solid #dfff00!important;border-radius:0!important;background:#222!important;color:#f1eee5!important;box-shadow:10px 10px 0 #dfff00!important}
+.mcc-story-photo{border:5px solid #dfff00!important;border-radius:0!important;box-shadow:7px 7px 0 #ff3b30!important;transform:none!important}
+.cm-about-intro h2,.cm-about-intro p{color:#f1eee5!important}
+.cm-about-intro h2{font-family:'Space Grotesk',sans-serif!important;font-weight:900!important;text-transform:uppercase;letter-spacing:-.06em!important}.cm-about-intro h2 em{color:#dfff00!important}
+.cm-about-intro .cm-kicker{border:2px solid #080808!important;border-radius:0!important;background:#dfff00!important;color:#080808!important}.cm-about-link{background:#ff3b30!important}
+.cm-faq{background:#f1eee5!important;border-top:5px solid #080808!important}.cm-faq h2,.cm-faq p,.cm-faq p b{color:#080808!important}
+.cm-faq h2{font-family:'Space Grotesk',sans-serif!important;font-weight:900!important;text-transform:uppercase;letter-spacing:-.06em!important}.cm-faq h2 em{color:#ff3b30!important}
+.cm-faq p{border-bottom:2px solid #080808!important}.cm-faq a{color:#d51e19!important}
+.cm-footer{background:#080808!important;color:#f1eee5!important;border-top:5px solid #dfff00!important}
+.cm-footer .cm-logo,.cm-footer .cm-logo b{color:#f1eee5!important}.cm-footer .cm-logo span,.mcc-footer-links a{color:#dfff00!important}.cm-footer p{color:#f1eee5!important}
+.cm-mobile-dock{border:3px solid #080808!important;border-radius:0!important;background:#dfff00!important;box-shadow:5px 5px 0 #ff3b30!important}
+.cm-mobile-dock a,.cm-mobile-dock button{border:3px solid #080808!important;border-radius:0!important;box-shadow:3px 3px 0 #080808!important;text-transform:uppercase}
+.cm-mobile-dock a{background:#ff3b30!important;color:#fff!important}.cm-mobile-dock button{background:#f1eee5!important;color:#080808!important}
+.cm-overlay{background:rgba(0,0,0,.88)!important;backdrop-filter:none!important}
+.cm-drawer,.cm-checkout{border:4px solid #dfff00!important;border-radius:0!important;background:#151515!important;color:#f1eee5!important;box-shadow:9px 9px 0 #ff3b30!important}
+.cm-drawer-head{border-bottom:3px solid #dfff00!important}.cm-drawer-head h2,.cm-line b,.cm-checkout label,.cm-total b{color:#dfff00!important}
+.cm-drawer-head button,.cm-qty button{border:2px solid #dfff00!important;border-radius:0!important;background:#ff3b30!important;color:#fff!important;box-shadow:3px 3px 0 #dfff00!important}
+.cm-line{border-bottom:2px dashed #777!important}.cm-line small,.cm-total{color:#ddd!important}
+.cm-checkout input,.cm-checkout select,.cm-checkout textarea{border:2px solid #dfff00!important;border-radius:0!important;background:#222!important;color:#fff!important}
+.cm-checkout-note{border:3px solid #dfff00!important;border-radius:0!important;background:#222!important;color:#f1eee5!important}
+.cm-checkout-note b,.cm-checkout-note a{color:#dfff00!important}
+.cm-error,.mcc-store-alert{border:3px solid #ff3b30!important;border-radius:0!important;background:#2a1111!important;color:#fff!important}
+.tracking-shell,.faq-shell,.policy-shell,.pwa-install-page,.detail-shell{color:#f1eee5!important}
+.tracking-top,.policy-top,.faq-top,.pwa-install-header,.detail-top,.tracking-card,.policy-card,.pwa-install-card,.faq-item,.detail-image,.detail-delivery-card,.faq-footer{border:3px solid #dfff00!important;border-radius:0!important;background:#191919!important;color:#f1eee5!important;box-shadow:6px 6px 0 #dfff00!important}
+.tracking-brand,.tracking-card h1,.policy-card h1,.faq-intro h1,.pwa-install-card h2,.detail-copy h1,.policy-section h2,.faq-question b{color:#f1eee5!important}
+.tracking-brand span,.tracking-card h1 em,.policy-card h1 em,.faq-intro h1 em,.pwa-install-card h2 em,.detail-price{color:#dfff00!important}
+.tracking-form input,.policy-card input,.policy-card textarea{border:2px solid #dfff00!important;border-radius:0!important;background:#222!important;color:#fff!important}
+.tracking-form .primary-btn,.primary-btn,.detail-actions .primary-btn,.order-now-btn{border:3px solid #dfff00!important;border-radius:0!important;background:#ff3b30!important;color:#fff!important;box-shadow:4px 4px 0 #dfff00!important}
+.tracking-progress,.detail-delivery-card,.faq-footer{background:#222!important;color:#f1eee5!important}
+.tracking-progress b,.tracked-result h2,.tracked-result-head b,.tracked-item strong,.tracked-total b{color:#dfff00!important}
+@media(max-width:680px){
+ .cm-hero{background:#dfff00!important;padding:38px 16px 43px}
+ .cm-hero h1{font-size:clamp(58px,14vw,82px)!important;letter-spacing:-.07em!important}
+ .cm-hero-art{min-height:275px;border-width:4px!important;box-shadow:6px 6px 0 #ff3b30!important}
+ .mcc-collection,.mcc-collection:nth-child(2),.mcc-collection:nth-child(3){min-height:215px;border-width:3px!important;box-shadow:5px 5px 0 #dfff00!important}
+ .mcc-products-section{border-width:3px!important;border-radius:0!important;box-shadow:5px 5px 0 #dfff00!important}
+ .cm-card{border-width:3px!important;border-radius:0!important;box-shadow:4px 4px 0 #080808!important}
+ .cm-card:hover{transform:none!important;box-shadow:4px 4px 0 #080808!important}
+ .cm-food-photo{border-right:3px solid #080808!important;border-radius:0!important}
+ .cm-card-actions button{min-height:36px!important}
+ .cm-about{border-width:3px!important;box-shadow:5px 5px 0 #dfff00!important}
+ .mcc-story-photo{min-height:220px;border-width:3px!important;box-shadow:4px 4px 0 #ff3b30!important}
+ .cm-drawer,.cm-checkout{border-width:3px!important;box-shadow:5px 5px 0 #ff3b30!important}
+}
