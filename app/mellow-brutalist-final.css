@@ -2,7 +2,7 @@
 @import url('https://fonts.googleapis.com/css2?family=Archivo+Black&family=DM+Mono:wght@400;500;700&family=Noto+Sans+Bengali:wght@400;500;600;700;800&display=swap');
 :root{
  --mc-night:#101c2c;--mc-night-2:#172b43;--mc-paper:#f2efe6;--mc-paper-2:#fffdf6;
- --mc-ink:#101c2c;--mc-copper:#b9ff31;--mc-copper-light:#caff57;--mc-olive:#b9ff31;
+ --mc-ink:#101c2c;--mc-copper:#A3B18A;--mc-copper-light:#DCE5D2;--mc-olive:#A3B18A;
  --mc-line:rgba(242,239,230,.28);--mc-dark-line:rgba(16,28,44,.22);
  --mc-shadow:7px 7px 0 #101c2c;
 }
@@ -176,3 +176,60 @@ body{font-family:'DM Mono','Noto Sans Bengali',monospace!important}
 /* Coming-soon product placeholders */
 .mcc-coming-soon-label{display:inline-flex;align-items:center;width:max-content;margin:0 auto 12px;padding:8px 12px;background:var(--mc-copper);color:var(--mc-night);border:2px solid var(--mc-night);font:700 10px 'DM Mono',monospace;letter-spacing:1.6px;box-shadow:3px 3px 0 var(--mc-night)}
 .cm-menu-empty{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:8px;min-height:150px;padding:28px;border:2px dashed var(--mc-night);background:var(--mc-paper-2)}
+
+
+/* MELLOW & CO. — SAGE GREEN COLOR BALANCE */
+:root{
+ --mc-copper:#A3B18A;
+ --mc-copper-light:#DCE5D2;
+ --mc-olive:#A3B18A;
+}
+.cm-top{
+ background:var(--mc-night)!important;
+ color:var(--mc-copper-light)!important;
+ border-bottom:2px solid var(--mc-copper)!important;
+}
+.cm-top span{color:var(--mc-copper-light)!important}
+.cm-hero-copy{
+ background:var(--mc-paper)!important;
+ border-right:3px solid var(--mc-night)!important;
+ box-shadow:inset 0 -9px 0 var(--mc-copper)!important;
+}
+.cm-hero h1 em{
+ color:var(--mc-olive)!important;
+ text-shadow:2px 2px 0 var(--mc-night)!important;
+}
+.cm-hero .cm-btn{
+ background:var(--mc-night)!important;
+ color:var(--mc-paper)!important;
+ box-shadow:5px 5px 0 var(--mc-copper)!important;
+}
+.cm-hero .cm-btn:hover{box-shadow:2px 2px 0 var(--mc-copper)!important}
+.cm-trust-strip>div>span{
+ background:var(--mc-copper-light)!important;
+ border-color:var(--mc-copper)!important;
+ color:var(--mc-night)!important;
+}
+.cm-section-title>span,.mcc-feature-image span{
+ background:var(--mc-copper-light)!important;
+ color:var(--mc-night)!important;
+}
+.mcc-products-section,.cm-card,.mcc-collection,.cm-service-areas,.cm-ad-card,.cm-about.mcc-story{
+ box-shadow:6px 6px 0 var(--mc-copper)!important;
+}
+.cm-card-actions .cm-buy-button,.cm-food-photo small,.mcc-coming-soon-label{
+ background:var(--mc-copper-light)!important;
+ color:var(--mc-night)!important;
+}
+.cm-card-actions button,.cm-btn,.cm-mobile-dock a,.cm-mobile-dock button{
+ box-shadow:4px 4px 0 var(--mc-copper)!important;
+}
+.cm-about.mcc-story{background:var(--mc-copper-light)!important}
+.cm-about-intro h2 em{color:var(--mc-paper)!important;text-shadow:2px 2px var(--mc-night)!important}
+.cm-footer .cm-logo span,.mcc-footer-links a{color:var(--mc-copper-light)!important}
+.mcc-footer-links a{border-color:var(--mc-copper)!important}
+.cm-mobile-dock{background:var(--mc-copper-light)!important}
+.cm-mobile-dock a{color:var(--mc-copper-light)!important}
+.cm-mobile-dock button{background:var(--mc-paper)!important}
+.cm-checkout-note{background:var(--mc-copper-light)!important}
+@media(max-width:900px){.cm-hero-copy{border-bottom:3px solid var(--mc-night)!important}}
