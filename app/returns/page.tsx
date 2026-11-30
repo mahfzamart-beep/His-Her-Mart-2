@@ -5,7 +5,7 @@ import { ArrowLeft, ArrowRight, ShieldCheck } from "lucide-react";
 export const metadata: Metadata = {
  title: "অর্ডার সংক্রান্ত সহায়তা",
  description: "মেলো অ্যান্ড কো.-এর অর্ডার পরীক্ষা করা এবং ক্ষতিগ্রস্ত, ভুল বা অনুপস্থিত পণ্য সম্পর্কে যোগাযোগের নিয়ম।",
- openGraph: { title: "অর্ডার সংক্রান্ত সহায়তা | Mellow & Co.", description: "A few simple checks to help us look after your Mellow & Co. order.", siteName: "Mellow & Co.", locale: "en_BD", type: "website" }
+ openGraph: { title: "অর্ডার সংক্রান্ত সহায়তা | Mellow & Co.", description: "A few simple checks to help us look after your Mellow & Co. order.", siteName: "Mellow & Co.", locale: "bn_BD", type: "website" }
 };
 
 export default function ReturnsPage() {
