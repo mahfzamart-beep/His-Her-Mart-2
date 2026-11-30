@@ -1,6 +1,6 @@
 "use client";
 
-import { FormEvent, useState } from "react";
+import { FormEvent, useEffect, useState } from "react";
 import Link from "next/link";
 import { supabase } from "../../lib/supabase";
 import { ArrowLeft, PackageSearch, Search, Truck } from "lucide-react";
@@ -16,6 +16,11 @@ export default function TrackOrderPage() {
   const [order, setOrder] = useState<TrackedOrder | null>(null);
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
+
+  useEffect(() => {
+    const requestedOrder = new URLSearchParams(window.location.search).get("order");
+    if (requestedOrder) setOrderNumber(requestedOrder.trim().toUpperCase());
+  }, []);
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault(); setError(""); setOrder(null);
