@@ -50,12 +50,12 @@ export default function TrackOrderPage() {
         <button className="primary-btn" disabled={busy}>{busy ? "যাচাই হচ্ছে…" : "অর্ডার ট্র্যাক করুন"} <Search size={15} /></button>
       </form>
       {order && <section className="tracked-result" aria-live="polite">
-        <div className="tracked-result-head"><div><small>অর্ডার নম্বর</small><b>{ট্র্যাক করুন।order_number}</b></div><span className={"order-status status-" + ট্র্যাক করুন।order_status}>{statusLabel[ট্র্যাক করুন।order_status] || ট্র্যাক করুন।order_status}</span></div>
-        <p className="tracked-date">অর্ডার দেওয়া হয়েছে {new Intl.DateTimeFormat("en-BD", { dateStyle: "medium", timeStyle: "short" }).format(new Date(ট্র্যাক করুন।created_at))}</p>
-        <div className="tracking-progress"><Truck size={19} /><div><b>{statusLabel[ট্র্যাক করুন।order_status] || ট্র্যাক করুন।order_status}</b><small>পেমেন্ট: {ট্র্যাক করুন।payment_method?.replaceAll("_", " ").toUpperCase()} · {ট্র্যাক করুন।payment_status}</small></div></div>
+        <div className="tracked-result-head"><div><small>অর্ডার নম্বর</small><b>{order.order_number}</b></div><span className={"order-status status-" + order.order_status}>{statusLabel[order.order_status] || order.order_status}</span></div>
+        <p className="tracked-date">অর্ডার দেওয়া হয়েছে {new Intl.DateTimeFormat("en-BD", { dateStyle: "medium", timeStyle: "short" }).format(new Date(order.created_at))}</p>
+        <div className="tracking-progress"><Truck size={19} /><div><b>{statusLabel[order.order_status] || order.order_status}</b><small>পেমেন্ট: {order.payment_method?.replaceAll("_", " ").toUpperCase()} · {order.payment_status}</small></div></div>
         <h2>এই অর্ডারের পণ্য</h2>
-        {ট্র্যাক করুন।items?.map((item, index) => <div className="tracked-item" key={index}><div><b>{item.product_name}</b><small>পরিমাণ {item.quantity} × {money(Number(item.unit_price))}</small></div><strong>{money(Number(item.line_total))}</strong></div>)}
-        <div className="tracked-total"><div><span>পণ্যের মোট</span><b>{money(Number(ট্র্যাক করুন।subtotal))}</b></div><div><span>ডেলিভারি</span><b>{ট্র্যাক করুন।free_shipping_applied ? "বিনামূল্যে" : Number(ট্র্যাক করুন।delivery_charge) > 0 ? money(Number(ট্র্যাক করুন।delivery_charge)) : "নিশ্চিত করা হবে"}</b></div><div className="tracked-grand"><span>{!ট্র্যাক করুন।free_shipping_applied && Number(ট্র্যাক করুন।delivery_charge) === 0 ? "পণ্যের মূল্য · ডেলিভারি চার্জ বাকি" : "সর্বমোট"}</span><b>{money(Number(ট্র্যাক করুন।total))}</b></div></div>
+        {order.items?.map((item, index) => <div className="tracked-item" key={index}><div><b>{item.product_name}</b><small>পরিমাণ {item.quantity} × {money(Number(item.unit_price))}</small></div><strong>{money(Number(item.line_total))}</strong></div>)}
+        <div className="tracked-total"><div><span>পণ্যের মোট</span><b>{money(Number(order.subtotal))}</b></div><div><span>ডেলিভারি</span><b>{order.free_shipping_applied ? "বিনামূল্যে" : Number(order.delivery_charge) > 0 ? money(Number(order.delivery_charge)) : "নিশ্চিত করা হবে"}</b></div><div className="tracked-grand"><span>{!order.free_shipping_applied && Number(order.delivery_charge) === 0 ? "পণ্যের মূল্য · ডেলিভারি চার্জ বাকি" : "সর্বমোট"}</span><b>{money(Number(order.total))}</b></div></div>
         <p className="tracking-privacy">আপনার গোপনীয়তার জন্য এই পেজে ডেলিভারির ঠিকানা বা ইমেইল দেখানো হয় না।</p>
       </section>}
     </section>
