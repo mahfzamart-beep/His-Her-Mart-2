@@ -735,3 +735,22 @@ html,body{background:var(--mc-ivory)!important;color:var(--mc-navy)!important}
 html:lang(bn-BD) body,html:lang(bn-BD) .cm,html:lang(bn-BD) .cm button,html:lang(bn-BD) .cm input,html:lang(bn-BD) .cm textarea,html:lang(bn-BD) .cm select,html:lang(bn-BD) .tracking-shell,html:lang(bn-BD) .faq-shell,html:lang(bn-BD) .policy-shell,html:lang(bn-BD) .detail-shell{
  font-family:'Noto Sans Bengali','DM Sans',sans-serif!important;
 }
+
+/* Carry the same four-colour identity through product, FAQ, tracking and policy pages. */
+:root{
+ --cm-forest:#172b43; --cm-forest-deep:#172b43; --cm-orange:#c84f1d; --cm-orange-deep:#a93d14;
+ --cm-cream:#8fa18a; --cm-paper:#f5f0e5; --cm-muted:#596777; --cm-line:rgba(23,43,67,.16);
+}
+.tracking-shell,.faq-shell,.policy-shell,.detail-shell{background:var(--mc-ivory)!important;color:var(--mc-navy)!important;font-family:'Noto Sans Bengali','DM Sans',sans-serif!important}
+.tracking-top,.faq-top,.policy-top,.detail-top{background:var(--mc-navy)!important;color:var(--mc-ivory)!important;border-color:rgba(245,240,229,.18)!important}
+.tracking-brand,.tracking-brand span,.faq-top a,.policy-top a,.detail-top a{color:var(--mc-ivory)!important}
+.tracking-card,.faq-item,.policy-card,.detail-copy,.detail-image{background:var(--mc-white)!important;color:var(--mc-navy)!important;border-color:rgba(23,43,67,.16)!important}
+.tracking-card h1,.faq-intro h1,.policy-card h1,.detail-copy h1,.faq-item summary b,.policy-section h2{color:var(--mc-navy)!important}
+.tracking-card h1 em,.faq-intro h1 em,.policy-card h1 em{color:var(--mc-orange)!important}
+.tracking-icon,.faq-mark{background:var(--mc-sage)!important;color:var(--mc-navy)!important}
+.primary-btn,.order-now-btn,.mobile-sticky-order{background:var(--mc-orange)!important;border-color:var(--mc-orange)!important;color:var(--mc-white)!important}
+.detail-back,.tracking-back,.faq-back,.policy-link,.faq-answer a{color:var(--mc-navy)!important}
+.tracking-form input,.detail-copy input,.faq-shell input{background:var(--mc-ivory)!important;color:var(--mc-navy)!important;border-color:rgba(23,43,67,.2)!important}
+.tracked-result,.tracking-progress,.detail-assurance,.detail-delivery-card{background:var(--mc-sage)!important;color:var(--mc-navy)!important;border-color:rgba(23,43,67,.16)!important}
+.tracking-footer,.faq-footer{background:var(--mc-navy)!important;color:var(--mc-ivory)!important}
+.tracking-footer a,.faq-footer a{color:var(--mc-sage)!important}
