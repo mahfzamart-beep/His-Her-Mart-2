@@ -540,3 +540,63 @@ html,body{background:#f2ede2!important;color:#14243a!important}
  .cm-menu{background:transparent!important}
  .mcc-products-section{background:#fffdf7!important}
 }
+
+/* FINAL COLOUR PLACEMENT PASS — navy / cream / bright green */
+.cm-trust-strip{
+  background:#f2ede2!important;
+  border-bottom:1px solid rgba(20,36,58,.14)!important;
+}
+.cm-trust-strip>div>span{
+  background:#fffdf7!important;
+  border-color:rgba(20,36,58,.16)!important;
+  color:#315b13!important;
+}
+.cm-trust-strip b{color:#14243a!important}
+.cm-trust-strip small{color:#647184!important}
+
+/* Keep the menu area light and let the product panel read as a clear focal card */
+.cm-menu{background:transparent!important}
+.cm-section-title h2{color:#14243a!important}
+.cm-section-title p{color:#647184!important}
+.mcc-customer-promises>div,
+.mcc-customer-promises>div:nth-child(2),
+.mcc-customer-promises>div:nth-child(3){
+  background:#fffdf7!important;
+  border-color:rgba(20,36,58,.14)!important;
+}
+.mcc-menu-search{background:#fffdf7!important}
+.mcc-products-section{background:#fffdf7!important}
+.mcc-products-section .cm-section-title h2{color:#14243a!important}
+.mcc-products-section .cm-section-title p{color:#647184!important}
+
+/* Promotions remain the intentional deep-navy feature section */
+.cm-ads{background:#14243a!important}
+.cm-service-areas{background:#1b304b!important}
+.cm-ad-card{background:#243b58!important}
+
+/* Our Story becomes a light editorial split section */
+.cm-about.mcc-story{
+  background:#f2ede2!important;
+  border-color:rgba(20,36,58,.18)!important;
+  box-shadow:6px 6px 0 rgba(20,36,58,.16)!important;
+}
+.mcc-story-photo{background:#243b58!important}
+.mcc-story-photo img{filter:none!important}
+.mcc-story .cm-about-intro{background:#f2ede2!important}
+.cm-about-intro h2{color:#14243a!important}
+.cm-about-intro h2 em{color:#315b13!important}
+.cm-about-intro p{color:#526176!important}
+.cm-about-intro .cm-kicker{color:#315b13!important}
+.cm-about-intro .cm-kicker:before{background:#78df00!important}
+.cm-about-link{background:#78df00!important;color:#14243a!important}
+
+/* FAQ stays cream; footer is the closing navy anchor */
+.cm-faq{background:#fffdf7!important}
+.cm-footer{background:#14243a!important;color:#f2ede2!important}
+.cm-footer a{color:#f2ede2!important}
+.cm-footer a:hover{color:#9aff35!important}
+@media(max-width:760px){
+  .cm-trust-strip{background:#f2ede2!important}
+  .cm-about.mcc-story{background:#f2ede2!important}
+  .cm-about-intro{background:#f2ede2!important}
+}
