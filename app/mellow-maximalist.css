@@ -361,3 +361,72 @@ body{margin:0;background:var(--mc-night)!important;color:var(--mc-paper)!importa
  html{scroll-behavior:auto}
  *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
 }
+
+
+/* Secondary routes — keep the same considered brand system */
+.tracking-shell,.faq-shell,.policy-shell,.pwa-install-page,.detail-shell{
+  color:var(--mc-paper)!important;background:transparent!important
+}
+.tracking-top,.policy-top,.faq-top,.pwa-install-header,.detail-top{color:var(--mc-paper)!important}
+.detail-back,.tracking-back,.faq-back,.pwa-back-link{color:var(--mc-copper-light)!important}
+.tracking-brand,.tracking-card h1,.policy-card h1,.faq-intro h1,.pwa-install-card h2,.detail-copy h1{
+  color:var(--mc-paper)!important
+}
+.tracking-brand span,.tracking-card h1 em,.policy-card h1 em,.faq-intro h1 em,.pwa-install-card h2 em,.detail-price{
+  color:var(--mc-copper-light)!important
+}
+.tracking-card,.policy-card,.pwa-install-card,.faq-item,.faq-footer,.detail-delivery-card,.detail-quantity,.detail-assurance>div{
+  border:1px solid var(--mc-line)!important;border-radius:2px!important;
+  background:#22221e!important;color:var(--mc-paper)!important;box-shadow:6px 6px 0 #0c0c0b!important
+}
+.tracking-icon,.faq-mark,.pwa-install-icon{border:1px solid var(--mc-line)!important;border-radius:2px!important;background:#303029!important;color:var(--mc-copper-light)!important}
+.tracking-card .eyebrow,.policy-card>.eyebrow,.faq-intro .eyebrow,.pwa-install-card .eyebrow,.detail-copy .eyebrow{color:var(--mc-copper-light)!important}
+.tracking-intro,.policy-lead,.faq-intro>p:last-child,.pwa-install-intro,.detail-description{color:#b9b2a6!important}
+.tracking-form label,.detail-quantity,.detail-assurance b,.detail-delivery-title{color:var(--mc-paper)!important}
+.tracking-form input,.policy-card input,.policy-card textarea,.detail-share{
+  border:1px solid rgba(238,233,223,.24)!important;border-radius:2px!important;background:#171715!important;color:var(--mc-paper)!important
+}
+.tracking-form input::placeholder{color:#817b70}
+.tracking-error{border:1px solid #a65e4c!important;border-radius:2px!important;background:#38231f!important;color:#f2d9cf!important}
+.primary-btn,.detail-actions .primary-btn,.order-now-btn,.tracking-form .primary-btn{
+  border:1px solid var(--mc-copper)!important;border-radius:2px!important;background:var(--mc-copper)!important;
+  color:#171715!important;box-shadow:4px 4px 0 #0c0c0b!important
+}
+.primary-btn:hover:not(:disabled),.order-now-btn:hover:not(:disabled){background:var(--mc-copper-light)!important;color:#171715!important}
+.detail-image{border:1px solid var(--mc-line)!important;border-radius:2px!important;background:#e7e0d3!important;box-shadow:8px 8px 0 #0c0c0b!important}
+.detail-image>img{object-fit:contain!important}
+.detail-thumb{border:1px solid var(--mc-line)!important;border-radius:2px!important}
+.detail-thumb.active{border:2px solid var(--mc-copper-light)!important}
+.detail-copy h1{font-family:'Bodoni Moda',Georgia,serif!important;font-weight:600!important;letter-spacing:-.04em!important}
+.detail-stock{color:var(--mc-olive)!important}
+.detail-assurance small,.detail-delivery-title small,.detail-delivery-card p{color:#aaa398!important}
+.detail-delivery-card{background:#22221e!important}
+.detail-delivery-card a,.product-whatsapp-help,.policy-link,.policy-secondary{color:var(--mc-copper-light)!important}
+.detail-quantity button,.detail-image-lightbox>button{border:1px solid var(--mc-line)!important;border-radius:2px!important;background:#303029!important;color:var(--mc-paper)!important}
+.faq-item[open]{border-color:var(--mc-copper)!important}
+.faq-number,.faq-toggle{border-radius:2px!important;background:#33332b!important;color:var(--mc-copper-light)!important}
+.faq-question b,.policy-section h2,.tracked-result h2,.tracked-result-head b,.tracked-item b,.tracked-item strong,.tracked-total b{color:var(--mc-paper)!important}
+.faq-question small,.faq-answer a,.tracking-footer a,.policy-updated a{color:var(--mc-copper-light)!important}
+.faq-answer,.policy-section p,.tracked-date,.tracked-item small,.tracked-total span,.tracking-footer,.tracking-privacy{color:#aaa398!important}
+.faq-answer a{font-weight:800}
+.faq-footer{background:#22221e!important}
+.faq-footer h2{color:var(--mc-paper)!important}
+.faq-footer h2 em{color:var(--mc-copper-light)!important}
+.faq-footer .eyebrow{color:var(--mc-copper-light)!important}
+.policy-section{border-color:var(--mc-line)!important}
+.policy-card h1,.faq-intro h1,.pwa-install-card h2{font-family:'Bodoni Moda',Georgia,serif!important;font-weight:600!important;letter-spacing:-.04em!important}
+.tracking-progress{border:1px solid var(--mc-line)!important;border-radius:2px!important;background:#303029!important;color:var(--mc-paper)!important}
+.tracking-progress b{color:var(--mc-copper-light)!important}
+.tracking-progress small{color:#aaa398!important}
+.order-status{border-radius:2px!important;background:#3b3528!important;color:#e8c8a4!important}
+.order-status.status-delivered{background:#26392e!important;color:#c7d5b4!important}
+.order-status.status-cancelled,.order-status.status-returned{background:#432a25!important;color:#e6b4a4!important}
+.tracked-result{border-color:var(--mc-line)!important}
+.tracked-item,.tracked-total>div{border-color:var(--mc-line)!important}
+@media(max-width:680px){
+ .tracking-shell,.faq-shell,.policy-shell,.pwa-install-page,.detail-shell{padding-inline:14px}
+ .tracking-card,.policy-card,.pwa-install-card{padding:22px 17px}
+ .detail-grid{gap:20px}
+ .detail-gallery{position:relative;top:auto}
+ .detail-image{box-shadow:5px 5px 0 #0c0c0b!important}
+}
