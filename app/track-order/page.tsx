@@ -32,7 +32,14 @@ export default function TrackOrderPage() {
       });
       if (invokeError) throw invokeError;
       if (!data?.order?.found) throw new Error("এই তথ্য দিয়ে কোনো অর্ডার পাওয়া যায়নি। অর্ডার নম্বর ও ফোন নম্বর যাচাই করুন।");
-      setOrder(data.order as TrackedOrder);
+      const foundOrder=data.order as TrackedOrder;
+      setOrder(foundOrder);
+      try{
+        const key="mellow-co-orders-v1";
+        const previous=JSON.parse(localStorage.getItem(key)||"[]");
+        const merged=[foundOrder,...(Array.isArray(previous)?previous.filter((x:any)=>x?.order_number!==foundOrder.order_number):[])].slice(0,20);
+        localStorage.setItem(key,JSON.stringify(merged));
+      }catch(storageError){console.warn("Could not save this order to local history.",storageError)}
     } catch (err) {
       setError(err instanceof Error ? err.message : "তথ্য যাচাই করা যায়নি। অনুগ্রহ করে আবার চেষ্টা করুন।");
     } finally { setBusy(false); }
@@ -40,7 +47,7 @@ export default function TrackOrderPage() {
 
   return <main className="tracking-shell">
     <header className="tracking-top">
-      <Link href="/" className="tracking-back"><ArrowLeft size={16} /> মেনুতে ফিরুন</Link>
+      <div className="tracking-header-links"><Link href="/" className="tracking-back"><ArrowLeft size={16} /> মেনুতে ফিরুন</Link><Link href="/my-orders" className="tracking-back">আমার অর্ডার</Link></div>
       <Link href="/" className="tracking-brand">Mellow<span>& Co.</span><small>কফি · ম্যাচা · ডেজার্ট</small></Link>
     </header>
     <section className="tracking-card">
