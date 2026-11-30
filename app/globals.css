@@ -1068,3 +1068,32 @@ body{background:#f6f1e7;color:#2e332e}
  .mcc-products-section .mcc-product-card .cm-food-photo{height:auto !important;aspect-ratio:4 / 4.1;min-height:0}
  .mcc-products-section .mcc-product-card .cm-food-photo img{padding:12px 14px;object-fit:contain !important}
 }
+
+
+/* MELLOW PRODUCT PACKSHOTS — remove legacy crop, overlay and hover zoom */
+.mcc-products-section .mcc-product-card .cm-food-photo{
+  display:grid;place-items:center;position:relative;isolation:isolate;
+  width:100%;height:auto !important;min-height:0;aspect-ratio:1 / 1.08;
+  overflow:hidden;padding:0;background:#f3eee4;
+}
+.mcc-products-section .mcc-product-card .cm-food-photo::after{display:none !important;content:none !important}
+.mcc-products-section .mcc-product-card .cm-food-photo::before{
+  z-index:0;left:50%;top:50%;transform:translate(-50%,-50%);
+  width:min(58%,190px);height:auto;aspect-ratio:1;
+  border-color:rgba(32,63,52,.09);
+  box-shadow:0 0 0 16px rgba(255,255,255,.2),0 0 0 32px rgba(255,255,255,.1);
+}
+.mcc-products-section .mcc-product-card .cm-food-photo img{
+  position:relative;inset:auto;z-index:2;display:block;
+  width:100%;height:100%;min-width:0;min-height:0;max-width:100%;max-height:100%;
+  object-fit:contain !important;object-position:center center !important;
+  padding:clamp(14px,2vw,24px);box-sizing:border-box;
+  transform:none !important;transition:none !important;
+}
+.mcc-products-section .mcc-product-card:hover .cm-food-photo img,
+.mcc-products-section .mcc-product-card .cm-food-photo img:hover{transform:none !important}
+.mcc-products-section .mcc-product-card .cm-food-photo small{z-index:3}
+@media(max-width:680px){
+  .mcc-products-section .mcc-product-card .cm-food-photo{height:auto !important;aspect-ratio:1 / 1.04;min-height:0}
+  .mcc-products-section .mcc-product-card .cm-food-photo img{padding:12px 14px;object-fit:contain !important}
+}
