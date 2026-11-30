@@ -5,7 +5,7 @@ import { ArrowLeft, ArrowRight, HelpCircle } from "lucide-react";
 export const metadata: Metadata = {
  title: "সাধারণ জিজ্ঞাসা",
  description: "মেলো অ্যান্ড কো.-এর মেনু, অর্ডার, ডেলিভারি ও গ্রাহক সহায়তা সম্পর্কে প্রয়োজনীয় তথ্য।",
- openGraph: { title: "সাধারণ জিজ্ঞাসা | Mellow & Co.", description: "Everything you need to know before your next coffee, matcha or dessert moment.", siteName: "Mellow & Co.", locale: "en_BD", type: "website" }
+ openGraph: { title: "সাধারণ জিজ্ঞাসা | Mellow & Co.", description: "Everything you need to know before your next coffee, matcha or dessert moment.", siteName: "Mellow & Co.", locale: "bn_BD", type: "website" }
 };
 
 const faqs = [
