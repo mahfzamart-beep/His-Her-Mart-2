@@ -3,6 +3,7 @@ import "./globals.css";
 import "./storefront-upgrade.css";
 import "./mellow-maximalist.css";
 import "./mellow-brutalist-final.css";
+import "./mellow-botanical.css";
 import PwaInstallManager from "../components/PwaInstallManager";
 export const viewport: Viewport={width:"device-width",initialScale:1,themeColor:"#172b43"};
 export const metadata: Metadata={
