@@ -28,6 +28,6 @@ Deno.serve(async(req:Request)=>{
  const {data,error}=await admin.rpc("create_guest_order",{p_customer_name:name,p_customer_phone:normalizedPhone,p_customer_email:email||null,p_shipping_address:{delivery_area_id:a.delivery_area_id,address_line:a.address_line.trim(),city:"Sylhet"},p_items:items,p_accept_unboxing_policy:false});
  if(error)return json({error:error.message},error.message.toLowerCase().includes("too many orders")?429:400,origin);
  const order=data as Record<string,unknown>;
- if(typeof order.order_number!=="string"||!Number.isFinite(Number(order.total)))return json({error:"The order confirmation could not be verified. Please contact Miss Can Cake before trying again."},500,origin);
+ if(typeof order.order_number!=="string"||!Number.isFinite(Number(order.total)))return json({error:"The order confirmation could not be verified. Please contact Mellow & Co. before trying again."},500,origin);
  return json({order},200,origin);
 });
