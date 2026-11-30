@@ -45,9 +45,9 @@ export default function Home(){
  const [searchTerm,setSearchTerm]=useState("");
 
  useEffect(()=>{let cancelled=false;
-  const withTimeout=(promise:any)=>Promise.race([promise,new Promise((_,reject)=>setTimeout(()=>reject(new Error("Request timed out")),12000))]);
+  const withTimeout=(promise:any)=>Promise.race([promise,new Promise((_,reject)=>setTimeout(()=>reject(new Error("অনুরোধের সময়সীমা শেষ হয়েছে")),12000))]);
   const loadStore=async()=>{
-   if(!supabase){setError("Store connection is unavailable. Please try again shortly.");setLoading(false);return;}
+   if(!supabase){setError("দোকানের সঙ্গে সংযোগ পাওয়া যাচ্ছে না। কিছুক্ষণ পর আবার চেষ্টা করুন।");setLoading(false);return;}
    try{
     const [p,a,b]=await Promise.all([
      withTimeout(supabase.from("products").select("id,name,slug,description,price,image_url,stock_quantity,category_id,categories(name)").eq("is_active",true).order("created_at")).catch((error:any)=>({data:null,error})),
@@ -55,7 +55,7 @@ export default function Home(){
      withTimeout(supabase.from("advertisements").select("id,title,description,image_url,media_type,button_text,target_url,product_id,display_order").eq("is_active",true).order("display_order")).catch((error:any)=>({data:[],error}))
     ]);
     if(cancelled)return;
-    if(p.error)setError("Menu details are taking a little longer to load. Please refresh once or try again.");
+    if(p.error)setError("মেনুর তথ্য আসতে একটু সময় লাগছে। পেজটি রিফ্রেশ করে আবার চেষ্টা করুন।");
     const loadedProducts=((p.data||[]) as any[]).map((x:any)=>({...x,category:Array.isArray(x.categories)?x.categories[0]:x.categories}));
     const allowedNames = new Set(["Black Coffee Bottle","Cappuccino Bottle","ম্যাচা লাতে Bottle","Miss Tiramisu"]);
     const catalog:Product[] = loadedProducts.filter((product:Product)=>allowedNames.has(product.name));
@@ -85,7 +85,7 @@ export default function Home(){
      }
     }
    }catch(error){
-    if(!cancelled)setError("The store connection is slow right now. Please refresh to try again.");
+    if(!cancelled)setError("দোকানের সংযোগ ধীর। অনুগ্রহ করে পেজটি রিফ্রেশ করে আবার চেষ্টা করুন।");
    }finally{if(!cancelled)setLoading(false)}
   };
   loadStore();
@@ -110,7 +110,7 @@ export default function Home(){
  const placeOrder=async(e:FormEvent)=>{
   e.preventDefault();setError("");
   if(!supabase||!chosenArea||!lines.length)return;
-  if(lines.some(l=>l.product.price<=0||l.product.stock_quantity<l.quantity)){setError("Some products still need a confirmed price or stock. Please contact us.");return}
+  if(lines.some(l=>l.product.price<=0||l.product.stock_quantity<l.quantity)){setError("কিছু পণ্যের দাম বা মজুত এখনো নিশ্চিত হয়নি। অনুগ্রহ করে আমাদের সঙ্গে যোগাযোগ করুন।");return}
   setBusy(true);
   const {data,error:fnError}=await supabase.functions.invoke("create-guest-order",{body:{
    customer_name:customerName,customer_phone:phone,customer_email:email||null,
@@ -118,7 +118,7 @@ export default function Home(){
    items:lines.map(l=>({product_id:l.product.id,quantity:l.quantity}))
   }}).catch((invokeError:any)=>({data:null,error:invokeError}));
   setBusy(false);
-  if(fnError||data?.error){setError(data?.error||fnError?.message||"Order could not be placed.");return}
+  if(fnError||data?.error){setError(data?.error||fnError?.message||"অর্ডার সম্পন্ন করা যায়নি।");return}
   const order=data?.order;
   if(!order?.order_number){setError("অর্ডার নিশ্চিতকরণ could not be verified. Please contact Mellow & Co. before trying again.");return}
   const itemLines=lines.map(l=>"• "+l.product.name+" × "+l.quantity+" = "+money(l.product.price*l.quantity)).join("\n");
@@ -144,17 +144,17 @@ export default function Home(){
   ].join("\n");
   const waUrl="https://wa.me/8801410025287?text="+encodeURIComponent(orderMessage);
   setWhatsappUrl(waUrl);
-  setSuccess("Your order "+order.order_number+" has been received. Total: "+money(order.total));
+  setSuccess("আপনার অর্ডার "+order.order_number+" গ্রহণ করা হয়েছে। সর্বমোট: "+money(order.total));
   if(buyNowProductId===null)setCart({});setচেকআউট(false);setCartOpen(false);setBuyNowProductId(null);setBuyNowQuantity(1);
   // Keep the order confirmation visible; WhatsApp is an optional follow-up action.
  };
  return <main className="cm">
   <div className="cm-top" aria-label="Bottled coffee, matcha latte, Tiramisu dessert, সিলেটে ডেলিভারি"><span className="cm-top-label">অল্প পরিমাণে তৈরি · যত্নে প্রস্তুত · সিলেটে ডেলিভারি</span></div>
-  <header className="cm-header"><a className="cm-logo" href="#"><span>কফি · ম্যাচা · ডেজার্ট</span><b>MELLOW & CO.</b></a><nav><a href="#home">হোম</a><a href="#cakes">কেক</a><a href="#coffee">বোতলজাত কফি</a><a href="#matcha">ম্যাচা</a><a href="#about">আমাদের কথা</a><a href="#offers">অফার</a><a href="#faq">জিজ্ঞাসা</a><a href="/track-order">অর্ডার ট্র্যাক করুন</a></nav><button className="cm-icon" onClick={()=>setCartOpen(true)} aria-label="Open order"><DessertCupIcon size={23}/> <i>{count}</i></button></header>
+  <header className="cm-header"><a className="cm-logo" href="#"><span>কফি · ম্যাচা · ডেজার্ট</span><b>MELLOW & CO.</b></a><nav><a href="#home">হোম</a><a href="#cakes">কেক</a><a href="#coffee">বোতলজাত কফি</a><a href="#matcha">ম্যাচা</a><a href="#about">আমাদের কথা</a><a href="#offers">অফার</a><a href="#faq">জিজ্ঞাসা</a><a href="/track-order">অর্ডার ট্র্যাক করুন</a></nav><button className="cm-icon" onClick={()=>setCartOpen(true)} aria-label="অর্ডার খুলুন"><DessertCupIcon size={23}/> <i>{count}</i></button></header>
   <section className="cm-hero mcc-hero" id="home"><div className="cm-hero-copy"><span className="cm-kicker">একটু কফি, অনেকটা প্রশান্তি</span><h1>ছোট ছোট অভ্যাস।<br/><em>বড় প্রশান্তি।</em></h1><p>ধীর সকালের মুহূর্ত, নরম কেকের স্তর, ঠান্ডা কফি আর ম্যাচা—প্রতিদিনে যোগ করুক একটু আনন্দ।</p><div className="cm-hero-actions"><a className="cm-btn" href="#collections">মেনু দেখুন <ArrowRight size={17}/></a><a className="cm-hero-secondary" href="#about">আমাদের গল্প</a></div><small className="mcc-note">যত্নে তৈরি। উপভোগের জন্য প্রস্তুত।</small></div><div className="cm-hero-art mcc-hero-image"><img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=1200&q=85" alt="Chocolate cake in a warm boutique café setting" fetchPriority="high"/></div></section>
   
   {error&&!checkout&&<div className="mcc-store-alert" role="alert"><span>{error}</span><button type="button" onClick={()=>window.location.reload()}>আবার চেষ্টা করুন</button></div>}
-  <section className="cm-trust-strip" aria-label="Shopping highlights"><div><span>☕</span><b>টাটকা কফি</b><small>তাজা বোতলজাত</small></div><div><span>🥛</span><b>চুমুকের আনন্দ</b><small>যত্নে তৈরি</small></div><div><span>🍵</span><b>ম্যাচার মুহূর্ত</b><small>তাজা বোতলজাত</small></div><div><span>🍰</span><b>তিরামিসুর মুহূর্ত</b><small>সীমিত পরিমাণে তৈরি ডেজার্ট</small></div></section>
+  <section className="cm-trust-strip" aria-label="কেনাকাটার সুবিধা"><div><span>☕</span><b>টাটকা কফি</b><small>তাজা বোতলজাত</small></div><div><span>🥛</span><b>চুমুকের আনন্দ</b><small>যত্নে তৈরি</small></div><div><span>🍵</span><b>ম্যাচার মুহূর্ত</b><small>তাজা বোতলজাত</small></div><div><span>🍰</span><b>তিরামিসুর মুহূর্ত</b><small>সীমিত পরিমাণে তৈরি ডেজার্ট</small></div></section>
   <section className="cm-menu mcc-menu" id="collections">
    <div className="cm-section-title"><span>আপনার পছন্দ খুঁজে নিন</span><h2>আপনার ছোট্ট মুহূর্তের জন্য <em>একটু প্রশান্তি।</em></h2><p>মিষ্টি এক টুকরো ডেজার্ট থেকে পছন্দের এক বোতল পানীয়—সবই আছে এখানে।</p></div>
    <div className="mcc-customer-promises"><div><Truck/><span><b>সিলেটে ডেলিভারি</b><small>নির্বাচিত এলাকায়</small></span></div><div><ShieldCheck/><span><b>অর্ডার নিশ্চিতকরণ</b><small>অর্ডার নম্বর দেওয়া হবে</small></span></div><div><Clock3/><span><b>যত্নে সীমিত পরিমাণে তৈরি</b><small>বিশেষ যত্নে প্রস্তুত</small></span></div></div>
@@ -173,7 +173,7 @@ export default function Home(){
    <section className="cm-faq" id="faq"><h2>জেনে রাখা <em>ভালো</em></h2><p><b>আমাদের মেনু:</b> Black Coffee Bottle, Cappuccino Bottle, ম্যাচা লাতে Bottle and Miss Tiramisu.</p><p><b>পণ্যের তথ্য:</b> প্রতিটি পণ্যের কার্ডে বর্তমান দাম দেওয়া আছে। অ্যালার্জি বা পরিবেশনের তথ্য জানতে আমাদের সঙ্গে যোগাযোগ করুন।</p><p><b>ডেলিভারি:</b> বর্তমানে শুধু সিলেট শহরের নির্বাচিত এলাকায় ডেলিভারি চালু আছে।</p><p><b>অর্ডার ট্র্যাকিং:</b> ইতিমধ্যে অর্ডার করেছেন? <a href="/track-order">এখানে অর্ডার ট্র্যাক করুন।</a></p><p><b>সাহায্য দরকার?</b> <a href="https://wa.me/8801410025287" target="_blank" rel="noreferrer">হোয়াটসঅ্যাপে আমাদের টিমের সঙ্গে কথা বলুন।</a></p></section>
   <div className="cm-mobile-dock"><a href="#collections">মেনু দেখুন <ArrowRight size={16}/></a><button onClick={()=>setCartOpen(true)}><DessertCupIcon size={19}/> আপনার অর্ডার <b>{count}</b></button></div>
   <footer className="cm-footer"><a className="cm-logo" href="#"><span>কফি · ম্যাচা · ডেজার্ট</span><b>MELLOW & CO.</b></a><p>একটু প্রশান্তির মুহূর্ত। ☕</p><div className="mcc-footer-links"><a href="#collections">মেনু দেখুন</a><a href="/track-order">অর্ডার ট্র্যাক করুন</a><a href="https://wa.me/8801410025287" target="_blank" rel="noreferrer">হোয়াটসঅ্যাপ সহায়তা</a></div><small>© {new Date().getFullYear()} Mellow & Co. সিলেটে ভালোবাসা দিয়ে তৈরি।</small></footer>
-  {cartOpen&&<div className="cm-overlay" onClick={()=>setCartOpen(false)}><aside className="cm-drawer" onClick={e=>e.stopPropagation()}><div className="cm-drawer-head"><h2>আপনার অর্ডার ({count})</h2><button onClick={()=>setCartOpen(false)}><X/></button></div>{!lines.length?<p className="cm-empty">আপনার অর্ডারে এখনো কিছু যোগ হয়নি।</p>:<>{lines.map(l=><div className="cm-line" key={l.product.id}><div><b>{l.product.name}</b><small>{l.quantity} cup · {money(l.product.price*l.quantity)}</small></div><div className="cm-qty"><button onClick={()=>update(l.product.id,-1)}><Minus/></button>{l.quantity}<button onClick={()=>update(l.product.id,1)}><Plus/></button></div></div>)}<div className="cm-total"><span>পণ্যের মোট</span><b>{money(subtotal)}</b></div><button className="cm-btn cm-wide" onClick={()=>{setCartOpen(false);setচেকআউট(true)}}>চেকআউট <ArrowRight/></button></>}</aside></div>}
+  {cartOpen&&<div className="cm-overlay" onClick={()=>setCartOpen(false)}><aside className="cm-drawer" onClick={e=>e.stopPropagation()}><div className="cm-drawer-head"><h2>আপনার অর্ডার ({count})</h2><button onClick={()=>setCartOpen(false)}><X/></button></div>{!lines.length?<p className="cm-empty">আপনার অর্ডারে এখনো কিছু যোগ হয়নি।</p>:<>{lines.map(l=><div className="cm-line" key={l.product.id}><div><b>{({"Black Coffee Bottle":"ব্ল্যাক কফি বোতল","Cappuccino Bottle":"ক্যাপুচিনো বোতল","Matcha Latte Bottle":"ম্যাচা লাতে বোতল","Miss Tiramisu":"মিস তিরামিসু"} as Record<string,string>)[l.product.name]||l.product.name}</b><small>{l.quantity}টি · {money(l.product.price*l.quantity)}</small></div><div className="cm-qty"><button onClick={()=>update(l.product.id,-1)}><Minus/></button>{l.quantity}<button onClick={()=>update(l.product.id,1)}><Plus/></button></div></div>)}<div className="cm-total"><span>পণ্যের মোট</span><b>{money(subtotal)}</b></div><button className="cm-btn cm-wide" onClick={()=>{setCartOpen(false);setচেকআউট(true)}}>চেকআউট <ArrowRight/></button></>}</aside></div>}
   {checkout&&<div className="cm-overlay"><form className="cm-checkout" onSubmit={placeOrder}><div className="cm-drawer-head"><h2>ডেলিভারি Details</h2><button type="button" onClick={()=>{setচেকআউট(false);setBuyNowProductId(null);setBuyNowQuantity(1)}}><X/></button></div><p>আমরা বর্তমানে শুধু সিলেটের নির্বাচিত এলাকায় ডেলিভারি দিই।</p><label>সম্পূর্ণ নাম<input required autoComplete="name" maxLength={80} value={customerName} onChange={e=>setCustomerName(e.target.value)}/></label><label>ফোন নম্বর<input required type="tel" inputMode="tel" autoComplete="tel" maxLength={16} pattern="[0-9+() -]{8,16}" value={phone} onChange={e=>setPhone(e.target.value)} placeholder="01XXXXXXXXX"/></label><label>ইমেইল (ঐচ্ছিক)<input type="email" value={email} onChange={e=>setEmail(e.target.value)}/></label><label>ডেলিভারি area<select required value={areaId} onChange={e=>setAreaId(e.target.value)}><option value="">চালু এলাকা নির্বাচন করুন</option>{areas.map(a=><option key={a.id} value={a.id}>{a.name} — {money(a.delivery_charge)}</option>)}</select></label><label>সম্পূর্ণ ঠিকানা<textarea required minLength={5} maxLength={500} autoComplete="street-address" placeholder="বাড়ি, রোড, পরিচিত স্থান ও এলাকা লিখুন" value={address} onChange={e=>setAddress(e.target.value)}/></label><div className="cm-total"><span>পণ্যের মোট</span><b>{money(subtotal)}</b></div><div className="cm-total"><span>Delivery</span><b>{chosenArea?money(chosenArea.delivery_charge):"এলাকা নির্বাচন করুন"}</b></div><div className="cm-total"><span>Total</span><b>{money(total)}</b></div><div className="cm-checkout-note"><b>পণ্য হাতে পেয়ে</b><span>Please check your dessert cups while the delivery person is present. If anything is missing, incorrect or damaged, contact our team with your order number.</span><a href="https://wa.me/8801410025287" target="_blank" rel="noreferrer">হোয়াটসঅ্যাপ গ্রাহক সহায়তা</a></div>{error&&<p className="cm-error">{error}</p>}<button className="cm-btn cm-wide" disabled={busy||!chosenArea}>{busy?"অর্ডার দেওয়া হচ্ছে…":"Place Order · "+money(total)}</button></form></div>}
   {success&&<div className="cm-overlay"><div className="cm-checkout"><div className="cm-drawer-head"><h2>অর্ডার গ্রহণ করা হয়েছে!</h2><button onClick={()=>setSuccess("")}><X/></button></div><p>{success}</p><button className="cm-btn cm-wide" onClick={()=>setSuccess("")}>কেনাকাটা চালিয়ে যান</button><a className="cm-btn cm-wide" href={whatsappUrl||"https://wa.me/8801410025287"} target="_blank" rel="noreferrer">হোয়াটসঅ্যাপে অর্ডার পাঠান</a></div></div>}
  </main>
