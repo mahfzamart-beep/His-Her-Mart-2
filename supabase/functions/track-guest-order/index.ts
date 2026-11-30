@@ -4,6 +4,7 @@ const allowedOrigins = new Set([
   "https://misscancake.vercel.app",
   "https://cloudmomos.vercel.app",
   "https://his-and-her-mart.vercel.app",
+  "https://mellowco.vercel.app",
   "http://localhost:3000",
 ]);
 
