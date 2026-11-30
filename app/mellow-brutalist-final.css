@@ -172,3 +172,7 @@ body{font-family:'DM Mono','Noto Sans Bengali',monospace!important}
  .cm-card-actions button{min-height:41px!important}
  .cm-mobile-dock{bottom:calc(7px + env(safe-area-inset-bottom))!important}
 }
+
+/* Coming-soon product placeholders */
+.mcc-coming-soon-label{display:inline-flex;align-items:center;width:max-content;margin:0 auto 12px;padding:8px 12px;background:var(--mc-copper);color:var(--mc-night);border:2px solid var(--mc-night);font:700 10px 'DM Mono',monospace;letter-spacing:1.6px;box-shadow:3px 3px 0 var(--mc-night)}
+.cm-menu-empty{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:8px;min-height:150px;padding:28px;border:2px dashed var(--mc-night);background:var(--mc-paper-2)}
