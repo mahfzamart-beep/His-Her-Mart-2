@@ -24,7 +24,7 @@ html{scroll-behavior:smooth;scroll-padding-top:105px;background:var(--mc-night)}
 body{margin:0;background:var(--mc-night)!important;color:var(--mc-paper)!important;font-family:'DM Sans',sans-serif}
 .cm{
   min-height:100vh;overflow:hidden;background:var(--mc-night)!important;color:var(--mc-paper)!important;
-  font-family:'DM Sans',sans-serif;background-image:linear-gradient(rgba(238,233,223,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(238,233,223,.025) 1px,transparent 1px)!important;
+  font-family:'Noto Sans Bengali','DM Sans',sans-serif;background-image:linear-gradient(rgba(238,233,223,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(238,233,223,.025) 1px,transparent 1px)!important;
   background-size:44px 44px!important
 }
 .cm-top{
@@ -729,4 +729,9 @@ html,body{background:var(--mc-ivory)!important;color:var(--mc-navy)!important}
  .cm-ads{background:var(--mc-orange)!important}
  .cm-about.mcc-story,.cm-about-intro{background:var(--mc-navy)!important}
  .cm-footer{background:var(--mc-navy)!important}
+}
+
+/* Bengali glyph support and readable Bangladesh-first typography */
+html:lang(bn-BD) body,html:lang(bn-BD) .cm,html:lang(bn-BD) .cm button,html:lang(bn-BD) .cm input,html:lang(bn-BD) .cm textarea,html:lang(bn-BD) .cm select,html:lang(bn-BD) .tracking-shell,html:lang(bn-BD) .faq-shell,html:lang(bn-BD) .policy-shell,html:lang(bn-BD) .detail-shell{
+ font-family:'Noto Sans Bengali','DM Sans',sans-serif!important;
 }
